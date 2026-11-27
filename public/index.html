@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Paragi Lad — Software Engineer working across e-commerce engineering and backend development.">
+  <meta name="theme-color" content="#f7f8fa">
+  <title>Paragi Lad — E-commerce & Backend Software Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="#home" aria-label="Paragi home">paragi<span>.</span></a>
+    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#expertise">Expertise</a><a href="#work">Selected work</a><a href="#experience">Experience</a><a href="#about">About</a>
+      <a class="nav-contact" href="#contact">Let's talk <span>↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero section-shell" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span> SOFTWARE ENGINEER · INDIA</p>
+        <h1>Engineering digital commerce <em>&</em> backend experiences.</h1>
+        <p class="hero-intro">I build custom e-commerce experiences and backend applications with Shopify, JavaScript and Node.js — from storefront functionality to APIs, integrations and application workflows.</p>
+        <div class="hero-actions">
+          <a class="button button-dark" href="#work">Explore selected work <span>↘</span></a>
+          <a class="text-link" href="#contact">Get in touch <span>↗</span></a>
+          <a class="text-link" href="https://www.linkedin.com/in/paragi-lad13/" target="_blank" rel="noopener noreferrer">LinkedIn <span>↗</span></a>
+          <a class="text-link" href="https://github.com/Paragii" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a>
+        </div>
+        <div class="hero-tech"><span>SHOPIFY</span><i></i><span>NODE.JS</span><i></i><span>JAVASCRIPT</span></div>
+      </div>
+      <div class="hero-art" aria-label="Abstract illustration representing connected commerce and backend systems">
+        <div class="art-topline"><span>COMMERCE</span><span>01 / 02</span></div>
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="art-core"><span class="core-mark">P.</span><span>BUILDING<br>WHAT'S NEXT</span></div>
+        <div class="art-node node-shop"><b>01</b><span>Shopify<br>ecosystems</span></div>
+        <div class="art-node node-api"><b>02</b><span>Backend<br>systems</span></div>
+        <div class="art-bottomline"><span>THOUGHTFUL ENGINEERING</span><span>EST. 2023</span></div>
+      </div>
+    </section>
+
+    <section class="section-shell expertise-section" id="expertise">
+      <div class="section-heading"><p class="eyebrow">01 / WHAT I DO</p><h2>Two disciplines.<br><span>One engineering mindset.</span></h2></div>
+      <div class="expertise-grid">
+        <article class="expertise-card">
+          <div class="card-index">01 <span>ECOMMERCE</span></div>
+          <div class="expertise-icon">↗</div>
+          <h3>E-commerce engineering</h3>
+          <p>Creating and improving commerce experiences — from custom Shopify functionality and storefront development to subscriptions, integrations and performance.</p>
+          <ul class="tag-list"><li>Shopify</li><li>Liquid</li><li>JavaScript</li><li>GraphQL</li><li>Shopify Functions</li><li>Checkout Extensibility</li><li>Integrations</li></ul>
+        </article>
+        <article class="expertise-card">
+          <div class="card-index">02 <span>BACKEND</span></div>
+          <div class="expertise-icon">⌘</div>
+          <h3>Backend development</h3>
+          <p>Building server-side functionality and API-driven workflows, with a focus on clear application structure, data handling and reliable integrations.</p>
+          <ul class="tag-list"><li>Node.js</li><li>Express.js</li><li>REST APIs</li><li>MongoDB</li><li>Authentication</li><li>Webhooks</li><li>JavaScript</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="work-section" id="work">
+      <div class="section-shell">
+        <div class="section-heading work-heading"><div><p class="eyebrow">02 / SELECTED WORK</p><h2>Work shaped by<br><span>real problems.</span></h2></div><p class="heading-note">A mix of professional e-commerce projects and hands-on backend engineering.</p></div>
+        <div class="project-filters" role="group" aria-label="Filter projects">
+          <button class="filter-button active" data-filter="all">All work</button>
+          <button class="filter-button" data-filter="E-commerce engineering">E-commerce</button>
+          <button class="filter-button" data-filter="Backend engineering">Backend</button>
+          <button class="filter-button" data-filter="Custom development">Custom development</button>
+        </div>
+        <div class="project-grid" id="project-grid" aria-live="polite">
+          <p class="loading-note">Loading selected work…</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="process-section section-shell" id="approach">
+      <div class="section-heading"><p class="eyebrow">03 / HOW I WORK</p><h2>Understand first.<br><span>Build with intent.</span></h2></div>
+      <div class="process-list">
+        <article><span>01</span><div><h3>Understand the problem</h3><p>Get clarity on the business goal, existing system and the actual problem that needs solving.</p></div></article>
+        <article><span>02</span><div><h3>Plan the implementation</h3><p>Break the work into practical steps, considering data, APIs, platform limitations and maintainability.</p></div></article>
+        <article><span>03</span><div><h3>Build and integrate</h3><p>Develop the required storefront, backend logic or integration with attention to how each part works together.</p></div></article>
+        <article><span>04</span><div><h3>Test and improve</h3><p>Validate the user flow, handle edge cases, debug issues and refine the implementation.</p></div></article>
+      </div>
+    </section>
+
+    <section class="experience-section" id="experience">
+      <div class="section-shell experience-layout">
+        <div class="section-heading"><p class="eyebrow">04 / EXPERIENCE</p><h2>Learning through<br><span>shipping real work.</span></h2></div>
+        <div class="experience-content">
+          <p class="experience-intro">My professional work has centered on Shopify and e-commerce engineering, where I've worked across custom functionality, third-party integrations, subscriptions and store improvements.</p>
+          <div class="experience-item"><div><span class="experience-label">PROFESSIONAL EXPERIENCE</span><h3>Associate Software Engineer</h3><p>Linkites Infotech Pvt. Ltd.</p></div><span class="experience-date">June 2023 — Present</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stack-section section-shell" id="stack">
+      <div class="section-heading"><p class="eyebrow">05 / TOOLKIT</p><h2>Tools I use to<br><span>make things work.</span></h2></div>
+      <div class="stack-columns">
+        <div><h3>E-commerce & platform</h3><p>Shopify · Liquid · Shopify Admin API · GraphQL · Shopify Functions · Checkout Extensibility · Recharge · Klaviyo</p></div>
+        <div><h3>Backend & data</h3><p>Node.js · Express.js · REST APIs · Webhooks · MongoDB · Firebase · Firestore · MySQL</p></div>
+        <div><h3>Development & collaboration</h3><p>JavaScript · HTML · CSS · Git · GitHub · Postman · VS Code · Jira · Figma</p></div>
+      </div>
+      <p class="fine-print">Keep only technologies you can confidently discuss in an interview. Adjust this list to match your current skills.</p>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="section-shell about-layout">
+        <div class="section-heading"><p class="eyebrow">06 / A LITTLE ABOUT ME</p><h2>Curious about<br><span>how things work.</span></h2></div>
+        <div class="about-copy"><p>I'm Paragi, a software engineer interested in building useful digital products across e-commerce and backend systems. I enjoy understanding how a business process works, finding the technical gaps and turning them into practical solutions.</p><p>My experience in Shopify has given me a strong foundation in commerce workflows and integrations. Alongside that, I'm growing my backend engineering practice with Node.js, Express and databases.</p><a class="text-link" href="#contact">More about working together <span>↗</span></a></div>
+      </div>
+    </section>
+
+    <section class="contact-section section-shell" id="contact">
+      <p class="eyebrow">07 / CONTACT</p>
+      <div class="contact-layout">
+        <div><h2>Have a good problem?<br><em>Let's solve it.</em></h2><p>Open to software engineering opportunities and thoughtful e-commerce or backend projects.</p><a class="email-link" href="mailto:paragilad@gmail.com">paragilad@gmail.com <span>↗</span></a></div>
+        <form id="contact-form" class="contact-form">
+          <label>Your name<input name="name" type="text" maxlength="80" required placeholder="Name"></label>
+          <label>Email address<input name="email" type="email" maxlength="254" required placeholder="you@example.com"></label>
+          <label>What would you like to discuss?<textarea name="message" rows="4" maxlength="3000" required placeholder="A little about the opportunity or project…"></textarea></label>
+          <label class="honeypot" aria-hidden="true">Leave this field empty<input name="website" tabindex="-1" autocomplete="off"></label>
+          <button class="button button-light" type="submit">Send message <span>↗</span></button>
+          <p class="form-status" id="form-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer section-shell"><a class="wordmark" href="#home">paragi<span>.</span></a><span>Designed & built with care.</span><a href="/resume.pdf" target="_blank" rel="noopener noreferrer">Download résumé <span>↗</span></a><span>© <span id="year"></span> Paragi Lad</span></footer>
+</body>
+</html>
