@@ -24,10 +24,10 @@ const contactLimiter = rateLimit({
 const projects = [
   {
     id: "anya",
-    category: "E-commerce engineering",
+    category: "E-commerce engineering, Backend engineering",
     title: "Anya",
-    summary: "Shopify engineering across subscriptions, custom bundles, integrations and store performance.",
-    technologies: ["Shopify", "Liquid", "JavaScript", "GraphQL", "Recharge", "Klaviyo"],
+    summary: "Engineered subscription workflows, Checkout UI Extensions (migrating legacy checkout.liquid to Checkout Extensibility), and custom discount and shipping logic via Shopify Functions. Built Node.js backend services integrating Shopify with Firebase, Airtable, Storefront & Customer Account APIs, and migrated REST Admin API calls to GraphQL.",
+    technologies: ["Shopify", "Liquid", "Node.js", "GraphQL", "Shopify Functions", "Checkout UI Extensions", "Firebase", "Airtable", "OAuth", "Recharge", "Klaviyo"],
     type: "Professional project",
     link: "https://thisisanya.com"
   },
@@ -35,8 +35,8 @@ const projects = [
     id: "stoga",
     category: "E-commerce engineering",
     title: "Stoga Fitness",
-    summary: "Contributed to the Shopify storefront for a fitness brand, supporting responsive storefront improvements and e-commerce functionality for the customer shopping experience.",
-    technologies: ["Shopify", "JavaScript", "Liquid"],
+    summary: "Customized the D2C fitness storefront using Shopify Online Store 2.0 architecture (JSON templates, sections, blocks, and metafields) to match final design specifications. Configured collections, navigation, and app integrations, and improved Core Web Vitals via image optimization, lazy loading, and script cleanup.",
+    technologies: ["Shopify", "Liquid", "Online Store 2.0", "JavaScript", "Metafields", "Core Web Vitals"],
     type: "Professional project",
     link: "https://stoga.fit/?pb=0"
   },
@@ -44,8 +44,8 @@ const projects = [
     id: "le-tien",
     category: "Custom development",
     title: "Le-Tien",
-    summary: "Built a custom jewellery questionnaire to capture customer preferences through a guided, responsive experience and translate the selections into a tailored enquiry flow.",
-    technologies: ["JavaScript", "Shopify", "HTML", "CSS"],
+    summary: "Built a custom guided jewellery questionnaire to capture customer preferences in a responsive multi-step flow and translate selections into a tailored storefront enquiry experience.",
+    technologies: ["JavaScript", "Shopify", "HTML5", "CSS3"],
     type: "Professional project",
     link: ""
   },
@@ -53,8 +53,8 @@ const projects = [
     id: "task-manager",
     category: "Backend engineering",
     title: "Task Manager API",
-    summary: "A learning project for building a REST API with user accounts, task data and CRUD workflows. Update this as features are completed.",
-    technologies: ["Node.js", "Express.js", "MongoDB", "Mongoose", "bcrypt"],
+    summary: "REST API for user authentication and task workflows built with Node.js, Express.js, MongoDB, Mongoose, and bcrypt password hashing.",
+    technologies: ["Node.js", "Express.js", "MongoDB", "Mongoose", "bcrypt", "REST APIs"],
     type: "Personal project",
     link: ""
   }
