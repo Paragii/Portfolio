@@ -117,13 +117,13 @@ const projectDetails = {
     kicker: "PROFESSIONAL · E-COMMERCE & BACKEND",
     title: "Anya — Women's Health & Postpartum Care",
     summary:
-      "Full-stack Shopify engineering for a postpartum recovery D2C platform combining Checkout Extensibility, Shopify Functions, OAuth custom apps, and Node.js backend syncs.",
+      "Full-stack Shopify and Node.js engineering for a postpartum recovery D2C platform combining subscription workflows, custom bundles, Shopify Functions, OAuth custom apps, and Firebase/Airtable backend syncs.",
     highlights: [
-      "Built and edited checkout customizations with Checkout UI Extensions, migrating legacy checkout.liquid logic to Checkout Extensibility.",
-      "Implemented custom discount, shipping, and payment rules using Shopify Functions to support evolving business logic.",
-      "Developed Node.js and Express.js services integrating Shopify with Firebase, Airtable, and third-party APIs via GraphQL and REST.",
+      "Implemented subscription workflows, custom bundles, and storefront functionality using Shopify Liquid, Recharge, Klaviyo, and GraphQL.",
+      "Created custom discount, shipping, and payment rules using Shopify Functions to support evolving business logic.",
+      "Developed Node.js and Express.js backend services integrating Shopify with Firebase, Airtable, and third-party APIs via GraphQL and REST.",
       "Migrated REST Admin API calls to GraphQL and updated integrations for newer Shopify API versions.",
-      "Leveraged Storefront API and Customer Account API alongside a custom OAuth-authenticated app, and owned production debugging across releases."
+      "Used Storefront API and Customer Account API alongside a custom OAuth-authenticated app, and owned production debugging across releases."
     ],
     tags: [
       "Shopify",
@@ -134,7 +134,6 @@ const projectDetails = {
       "Storefront API",
       "Customer Account API",
       "Shopify Functions",
-      "Checkout UI Extensions",
       "OAuth",
       "Firebase",
       "Airtable",
