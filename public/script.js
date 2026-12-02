@@ -347,16 +347,19 @@ if (canvas && canvas.getContext) {
     if (consoleLog) consoleLog.textContent = text;
   }
 
-  function spawnFlow(sequence, badgeText, logText, { updateConsole = true } = {}) {
+  function launchChain(edgeChain) {
+    if (!edgeChain.length) return;
+    const [firstEdge, ...remaining] = edgeChain;
+    const [from, to] = edges[firstEdge];
+    packets.push({ from, to, progress: 0, speed: 0.045, remaining });
+  }
+
+  function spawnFlow(chains, badgeText, logText, { updateConsole = true } = {}) {
     if (updateConsole) {
       setConsole(badgeText, logText);
     }
-    sequence.forEach((edgeIdx, step) => {
-      setTimeout(() => {
-        const [from, to] = edges[edgeIdx];
-        packets.push({ from, to, progress: 0, speed: 0.032 });
-      }, step * 180);
-    });
+    const normalized = Array.isArray(chains[0]) ? chains : [chains];
+    normalized.forEach(chain => launchChain(chain));
   }
 
   function getPalette() {
@@ -414,10 +417,16 @@ if (canvas && canvas.getContext) {
     });
 
     // Animate data packets
+    const spawnedNext = [];
     packets = packets.filter(packet => {
       packet.progress += reducedMotion ? 0.12 : packet.speed;
       if (packet.progress >= 1) {
         activeNodeIndex = packet.to;
+        if (packet.remaining && packet.remaining.length) {
+          const [nextEdge, ...rest] = packet.remaining;
+          const [from, to] = edges[nextEdge];
+          spawnedNext.push({ from, to, progress: 0, speed: packet.speed, remaining: rest });
+        }
         return false;
       }
       const a = nodes[packet.from];
@@ -441,6 +450,9 @@ if (canvas && canvas.getContext) {
       ctx.fill();
       return true;
     });
+    if (spawnedNext.length) {
+      packets.push(...spawnedNext);
+    }
 
     // Draw system nodes
     nodes.forEach((node, idx) => {
@@ -514,7 +526,10 @@ if (canvas && canvas.getContext) {
   simCheckoutBtn?.addEventListener("click", () => {
     lastManualInteractionAt = Date.now();
     spawnFlow(
-      [0, 1, 2, 3, 4],
+      [
+        [0, 2, 4],
+        [1, 3]
+      ],
       "CHECKOUT 200",
       "Checkout UI + Shopify Functions applied discount → Node.js processed order & synced Airtable"
     );
@@ -523,7 +538,7 @@ if (canvas && canvas.getContext) {
   simWebhookBtn?.addEventListener("click", () => {
     lastManualInteractionAt = Date.now();
     spawnFlow(
-      [3, 4],
+      [4],
       "WEBHOOK SYNC",
       "orders/paid webhook → Express HMAC verified → GraphQL Admin API + Firebase Firestore updated"
     );
@@ -542,28 +557,24 @@ if (canvas && canvas.getContext) {
   requestAnimationFrame(tick);
 
   if (!reducedMotion) {
-    const ambientRoutes = [
-      [0, 1, 3, 4],
-      [0, 2, 3, 4]
+    const fullPipelineFlow = [
+      [0, 2, 4],
+      [1, 3]
     ];
-    let ambientStep = 0;
 
     setTimeout(() => {
       spawnFlow(
-        ambientRoutes[0],
+        fullPipelineFlow,
         "LIVE TRACE",
         "POST /webhooks/orders-create → Node.js Express → GraphQL Admin API + Firebase/Airtable sync (200 OK)"
       );
-      ambientStep = 1;
     }, 600);
 
     setInterval(() => {
       if (document.hidden || draggedNode || Date.now() - lastManualInteractionAt < 8000) {
         return;
       }
-      const route = ambientRoutes[ambientStep % ambientRoutes.length];
-      ambientStep += 1;
-      spawnFlow(route, "", "", { updateConsole: false });
+      spawnFlow(fullPipelineFlow, "", "", { updateConsole: false });
     }, 4000);
   }
 }
