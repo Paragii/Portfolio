@@ -154,7 +154,7 @@ const projectDetails = {
       "Executed cross-device QA to resolve responsive layout, functional, and load-time issues prior to launch."
     ],
     tags: ["Shopify", "Liquid", "Online Store 2.0", "JavaScript", "Metafields", "Core Web Vitals"],
-    link: "https://stoga.fit/?pb=0"
+    link: "https://stoga.fit/?preview_theme_id=159610994906&pb=0"
   },
   "le-tien": {
     kicker: "PROFESSIONAL · CUSTOM STOREFRONT FLOW",

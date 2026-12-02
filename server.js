@@ -39,7 +39,7 @@ const projects = [
     summary: "Customized the D2C fitness storefront using Shopify Online Store 2.0 architecture (JSON templates, sections, blocks, and metafields) to match final design specifications. Configured collections, navigation, and app integrations, and improved Core Web Vitals via image optimization, lazy loading, and script cleanup.",
     technologies: ["Shopify", "Liquid", "Online Store 2.0", "JavaScript", "Metafields", "Core Web Vitals"],
     type: "Professional project",
-    link: "https://stoga.fit/?pb=0"
+    link: "https://stoga.fit/?preview_theme_id=159610994906&pb=0"
   },
   {
     id: "le-tien",
