@@ -347,8 +347,10 @@ if (canvas && canvas.getContext) {
     if (consoleLog) consoleLog.textContent = text;
   }
 
-  function spawnFlow(sequence, badgeText, logText) {
-    setConsole(badgeText, logText);
+  function spawnFlow(sequence, badgeText, logText, { updateConsole = true } = {}) {
+    if (updateConsole) {
+      setConsole(badgeText, logText);
+    }
     sequence.forEach((edgeIdx, step) => {
       setTimeout(() => {
         const [from, to] = edges[edgeIdx];
@@ -476,12 +478,15 @@ if (canvas && canvas.getContext) {
     );
   }
 
+  let lastManualInteractionAt = 0;
+
   canvas.addEventListener("pointerdown", event => {
     const rect = canvas.getBoundingClientRect();
     const px = event.clientX - rect.left;
     const py = event.clientY - rect.top;
     const hitIdx = findHitNode(px, py);
     if (hitIdx !== -1) {
+      lastManualInteractionAt = Date.now();
       draggedNode = nodes[hitIdx];
       activeNodeIndex = hitIdx;
       dragOffset.x = draggedNode.x - px;
@@ -507,6 +512,7 @@ if (canvas && canvas.getContext) {
   canvas.addEventListener("pointercancel", endDrag);
 
   simCheckoutBtn?.addEventListener("click", () => {
+    lastManualInteractionAt = Date.now();
     spawnFlow(
       [0, 1, 2, 3, 4],
       "CHECKOUT 200",
@@ -515,6 +521,7 @@ if (canvas && canvas.getContext) {
   });
 
   simWebhookBtn?.addEventListener("click", () => {
+    lastManualInteractionAt = Date.now();
     spawnFlow(
       [3, 4],
       "WEBHOOK SYNC",
@@ -523,6 +530,7 @@ if (canvas && canvas.getContext) {
   });
 
   simResetBtn?.addEventListener("click", () => {
+    lastManualInteractionAt = Date.now();
     packets = [];
     initNodes();
     activeNodeIndex = 3;
@@ -534,13 +542,29 @@ if (canvas && canvas.getContext) {
   requestAnimationFrame(tick);
 
   if (!reducedMotion) {
+    const ambientRoutes = [
+      [0, 1, 3, 4],
+      [0, 2, 3, 4]
+    ];
+    let ambientStep = 0;
+
     setTimeout(() => {
       spawnFlow(
-        [0, 1, 3, 4],
+        ambientRoutes[0],
         "LIVE TRACE",
         "POST /webhooks/orders-create → Node.js Express → GraphQL Admin API + Firebase/Airtable sync (200 OK)"
       );
+      ambientStep = 1;
     }, 600);
+
+    setInterval(() => {
+      if (document.hidden || draggedNode || Date.now() - lastManualInteractionAt < 8000) {
+        return;
+      }
+      const route = ambientRoutes[ambientStep % ambientRoutes.length];
+      ambientStep += 1;
+      spawnFlow(route, "", "", { updateConsole: false });
+    }, 4000);
   }
 }
 
