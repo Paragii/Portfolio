@@ -255,6 +255,8 @@ if (canvas && canvas.getContext) {
       sub: "Online Store 2.0",
       rx: 0.14,
       ry: 0.5,
+      mobileRx: 0.5,
+      mobileRy: 0.14,
       log: "GET Storefront API → Liquid / OS 2.0 product & cart state rendered (LCP optimized)"
     },
     {
@@ -263,6 +265,8 @@ if (canvas && canvas.getContext) {
       sub: "Extensibility",
       rx: 0.36,
       ry: 0.28,
+      mobileRx: 0.27,
+      mobileRy: 0.39,
       log: "Checkout UI Extension → Custom delivery & subscription options validated"
     },
     {
@@ -271,6 +275,8 @@ if (canvas && canvas.getContext) {
       sub: "Discounts & Rules",
       rx: 0.36,
       ry: 0.72,
+      mobileRx: 0.73,
+      mobileRy: 0.39,
       log: "Shopify Function → Dynamic bundle discount & shipping rules applied (<5ms)"
     },
     {
@@ -279,6 +285,8 @@ if (canvas && canvas.getContext) {
       sub: "Express + OAuth",
       rx: 0.62,
       ry: 0.5,
+      mobileRx: 0.5,
+      mobileRy: 0.64,
       log: "POST /api/webhooks/orders → Express verified HMAC + ran GraphQL Admin mutation"
     },
     {
@@ -287,6 +295,8 @@ if (canvas && canvas.getContext) {
       sub: "CRM & Ops Sync",
       rx: 0.86,
       ry: 0.5,
+      mobileRx: 0.5,
+      mobileRy: 0.88,
       log: "Firestore & Airtable records updated → Customer Account API synced (200 OK)"
     }
   ];
@@ -307,16 +317,34 @@ if (canvas && canvas.getContext) {
   let dragOffset = { x: 0, y: 0 };
   let activeNodeIndex = 3;
 
+  function getCanvasMetrics() {
+    const compact = width < 640;
+    const boxW = compact ? Math.min(136, Math.floor(width * 0.41)) : 128;
+    const boxH = compact ? 44 : 52;
+    return { compact, boxW, boxH };
+  }
+
+  function getAnchor(item, compact) {
+    return {
+      x: (compact ? item.mobileRx : item.rx) * width,
+      y: (compact ? item.mobileRy : item.ry) * height
+    };
+  }
+
   function initNodes() {
-    nodes = nodeTemplates.map(item => ({
-      ...item,
-      anchorX: item.rx * width,
-      anchorY: item.ry * height,
-      x: item.rx * width,
-      y: item.ry * height,
-      vx: 0,
-      vy: 0
-    }));
+    const { compact } = getCanvasMetrics();
+    nodes = nodeTemplates.map(item => {
+      const anchor = getAnchor(item, compact);
+      return {
+        ...item,
+        anchorX: anchor.x,
+        anchorY: anchor.y,
+        x: anchor.x,
+        y: anchor.y,
+        vx: 0,
+        vy: 0
+      };
+    });
   }
 
   function resizeCanvas() {
@@ -331,9 +359,11 @@ if (canvas && canvas.getContext) {
     if (!nodes.length) {
       initNodes();
     } else {
+      const { compact } = getCanvasMetrics();
       nodes.forEach((node, idx) => {
-        node.anchorX = nodeTemplates[idx].rx * width;
-        node.anchorY = nodeTemplates[idx].ry * height;
+        const anchor = getAnchor(nodeTemplates[idx], compact);
+        node.anchorX = anchor.x;
+        node.anchorY = anchor.y;
         if (draggedNode !== node) {
           node.x = node.anchorX;
           node.y = node.anchorY;
@@ -388,9 +418,7 @@ if (canvas && canvas.getContext) {
   function tick() {
     ctx.clearRect(0, 0, width, height);
     const pal = getPalette();
-    const compact = width < 560;
-    const boxW = compact ? 92 : 128;
-    const boxH = compact ? 44 : 52;
+    const { compact, boxW, boxH } = getCanvasMetrics();
 
     // Spring physics toward anchors
     nodes.forEach(node => {
@@ -410,7 +438,13 @@ if (canvas && canvas.getContext) {
       const b = nodes[toIdx];
       ctx.beginPath();
       ctx.moveTo(a.x, a.y);
-      ctx.bezierCurveTo((a.x + b.x) / 2, a.y, (a.x + b.x) / 2, b.y, b.x, b.y);
+      if (compact) {
+        const cy = (a.y + b.y) / 2;
+        ctx.bezierCurveTo(a.x, cy, b.x, cy, b.x, b.y);
+      } else {
+        const cx = (a.x + b.x) / 2;
+        ctx.bezierCurveTo(cx, a.y, cx, b.y, b.x, b.y);
+      }
       ctx.strokeStyle = pal.line;
       ctx.lineWidth = 1.6;
       ctx.stroke();
@@ -432,17 +466,33 @@ if (canvas && canvas.getContext) {
       const a = nodes[packet.from];
       const b = nodes[packet.to];
       const t = packet.progress;
-      const cx1 = (a.x + b.x) / 2;
-      const x =
-        (1 - t) ** 3 * a.x +
-        3 * (1 - t) ** 2 * t * cx1 +
-        3 * (1 - t) * t ** 2 * cx1 +
-        t ** 3 * b.x;
-      const y =
-        (1 - t) ** 3 * a.y +
-        3 * (1 - t) ** 2 * t * a.y +
-        3 * (1 - t) * t ** 2 * b.y +
-        t ** 3 * b.y;
+      let x;
+      let y;
+      if (compact) {
+        const cy = (a.y + b.y) / 2;
+        x =
+          (1 - t) ** 3 * a.x +
+          3 * (1 - t) ** 2 * t * a.x +
+          3 * (1 - t) * t ** 2 * b.x +
+          t ** 3 * b.x;
+        y =
+          (1 - t) ** 3 * a.y +
+          3 * (1 - t) ** 2 * t * cy +
+          3 * (1 - t) * t ** 2 * cy +
+          t ** 3 * b.y;
+      } else {
+        const cx = (a.x + b.x) / 2;
+        x =
+          (1 - t) ** 3 * a.x +
+          3 * (1 - t) ** 2 * t * cx +
+          3 * (1 - t) * t ** 2 * cx +
+          t ** 3 * b.x;
+        y =
+          (1 - t) ** 3 * a.y +
+          3 * (1 - t) ** 2 * t * a.y +
+          3 * (1 - t) * t ** 2 * b.y +
+          t ** 3 * b.y;
+      }
 
       ctx.beginPath();
       ctx.arc(x, y, 4.5, 0, Math.PI * 2);
@@ -471,20 +521,20 @@ if (canvas && canvas.getContext) {
       ctx.font = compact ? '600 10.5px "Plus Jakarta Sans", sans-serif' : '600 12px "Plus Jakarta Sans", sans-serif';
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillText(node.label, node.x, node.y - (compact ? 6 : 8));
+      ctx.fillText(node.label, node.x, node.y - (compact ? 6 : 8), boxW - 10);
 
       ctx.fillStyle = isSelected ? pal.accent : pal.sub;
       ctx.font = compact ? '500 8.5px "JetBrains Mono", monospace' : '500 9.5px "JetBrains Mono", monospace';
-      ctx.fillText(node.sub, node.x, node.y + (compact ? 8 : 9));
+      ctx.fillText(node.sub, node.x, node.y + (compact ? 8 : 9), boxW - 10);
     });
 
     requestAnimationFrame(tick);
   }
 
   function findHitNode(px, py) {
-    const compact = width < 560;
-    const halfW = (compact ? 92 : 128) / 2;
-    const halfH = (compact ? 44 : 52) / 2;
+    const { boxW, boxH } = getCanvasMetrics();
+    const halfW = boxW / 2;
+    const halfH = boxH / 2;
     return nodes.findIndex(
       n => px >= n.x - halfW && px <= n.x + halfW && py >= n.y - halfH && py <= n.y + halfH
     );
