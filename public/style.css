@@ -82,6 +82,10 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+section[id] {
+  scroll-margin-top: 84px;
+}
+
 body {
   margin: 0;
   font-family: var(--font-sans);
@@ -358,6 +362,13 @@ button {
   align-items: center;
 }
 
+.hero-grid > *,
+.dossier-grid > *,
+.exp-row > *,
+.contact-grid > * {
+  min-width: 0;
+}
+
 .sticker-row {
   display: flex;
   flex-wrap: wrap;
@@ -591,6 +602,9 @@ button {
   width: 100%;
   height: 100%;
   display: block;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .wb-console {
@@ -1610,39 +1624,82 @@ button {
 }
 
 @media (max-width: 720px) {
+  .shell,
+  .container {
+    width: calc(100% - 1.5rem);
+  }
+
   .sandbox-stage {
     height: 350px;
   }
 
-  .workbench-tabs {
-    grid-template-columns: 1fr;
+  .physics-stage {
+    height: 330px;
   }
 
   .wb-tab {
-    border-right: 0;
-    border-bottom: 2px solid var(--border);
+    padding: 0.65rem 0.35rem;
+    font-size: 0.7rem;
   }
 
-  .wb-tab:last-child {
-    border-bottom: 0;
+  .wb-console {
+    align-items: flex-start;
+  }
+
+  #console-log {
+    white-space: normal;
+    line-height: 1.38;
+  }
+
+  .api-code,
+  .api-output > pre {
+    font-size: 0.72rem;
+    white-space: pre-wrap;
+    word-break: break-word;
   }
 
   .folder-tabs {
-    gap: 0.35rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem;
+    padding-left: 0;
+    margin-bottom: 0.65rem;
   }
 
   .folder-tab {
-    padding: 0.58rem 0.85rem;
+    padding: 0.62rem 0.75rem;
     font-size: 0.86rem;
+    border-radius: var(--radius-sm);
+    justify-content: flex-start;
+  }
+
+  .dossier {
+    border-radius: var(--radius-md);
   }
 }
 
 @media (max-width: 480px) {
+  .hero-cta-row .tactile-btn {
+    flex: 1 1 100%;
+  }
+
+  .tactile-btn,
+  .filter-btn,
+  .stack-tab,
+  .mini-btn {
+    min-height: 40px;
+  }
+
   .stack-panel .chip-row {
     grid-template-columns: 1fr;
   }
 
   .stack-panel .chip-row li {
     border-right: 0;
+  }
+
+  .footer-inner {
+    justify-content: center;
+    text-align: center;
   }
 }

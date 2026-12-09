@@ -115,8 +115,10 @@
       });
       if (target === 'pipeline') {
         requestAnimationFrame(() => resizePipelineCanvas());
+        setTimeout(() => resizePipelineCanvas(), 50);
       } else if (target === 'physics') {
         requestAnimationFrame(() => resizePhysicsCanvas());
+        setTimeout(() => resizePhysicsCanvas(), 50);
       }
     });
   });
@@ -383,7 +385,7 @@
 
     function drawNode(n) {
       const compact = width < 640;
-      const boxW = compact ? 114 : 120;
+      const boxW = compact ? Math.min(114, Math.max(96, Math.floor((width - 36) / 2))) : 120;
       const boxH = compact ? 42 : 46;
       const x = n.x - boxW / 2;
       const y = n.y - boxH / 2;
@@ -495,15 +497,18 @@
 
     function getPointerPos(e) {
       const rect = canvas.getBoundingClientRect();
-      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      const touch = e.touches && e.touches[0] ? e.touches[0] : (e.changedTouches && e.changedTouches[0] ? e.changedTouches[0] : null);
+      const clientX = touch ? touch.clientX : e.clientX;
+      const clientY = touch ? touch.clientY : e.clientY;
       return { x: clientX - rect.left, y: clientY - rect.top };
     }
 
     function handlePointerDown(e) {
       const pos = getPointerPos(e);
-      const hit = nodes.find((n) => Math.abs(pos.x - n.x) < 62 && Math.abs(pos.y - n.y) < 25);
+      const hitPad = e.touches ? 10 : 0;
+      const hit = nodes.find((n) => Math.abs(pos.x - n.x) < 62 + hitPad && Math.abs(pos.y - n.y) < 25 + hitPad);
       if (hit) {
+        if (e.cancelable) e.preventDefault();
         draggingNode = hit;
         dragOffset = { x: pos.x - hit.x, y: pos.y - hit.y };
         autoFlowPausedUntil = Date.now() + 8000;
@@ -527,9 +532,10 @@
     canvas.addEventListener('mousedown', handlePointerDown);
     window.addEventListener('mousemove', handlePointerMove);
     window.addEventListener('mouseup', handlePointerUp);
-    canvas.addEventListener('touchstart', handlePointerDown, { passive: true });
+    canvas.addEventListener('touchstart', handlePointerDown, { passive: false });
     window.addEventListener('touchmove', handlePointerMove, { passive: false });
     window.addEventListener('touchend', handlePointerUp);
+    window.addEventListener('touchcancel', handlePointerUp);
 
     if (simCheckoutBtn) {
       simCheckoutBtn.addEventListener('click', () => {
@@ -596,21 +602,29 @@
     function buildBodies() {
       if (!pWidth || !pHeight) return;
       pCtx.font = '700 12px "IBM Plex Mono", monospace';
-      bodies = skills.map((s, idx) => {
+      const padX = 12;
+      let cursorX = padX;
+      let cursorY = 18;
+      const rowH = 44;
+
+      bodies = skills.map((s) => {
         const w = Math.ceil(pCtx.measureText(s.label).width) + 26;
         const h = 34;
-        const cols = Math.max(2, Math.floor((pWidth - 30) / 130));
-        const col = idx % cols;
-        const row = Math.floor(idx / cols);
-        return {
+        if (cursorX + w > pWidth - padX && cursorX > padX) {
+          cursorX = padX;
+          cursorY += rowH;
+        }
+        const body = {
           ...s,
           w,
           h,
-          x: Math.min(pWidth - w - 12, 24 + col * 130 + (row % 2) * 20),
-          y: 22 + row * 54,
+          x: Math.max(10, Math.min(pWidth - w - 10, cursorX)),
+          y: Math.max(10, Math.min(pHeight - h - 10, cursorY)),
           vx: (Math.random() - 0.5) * 2.2,
           vy: 0,
         };
+        cursorX += w + 10;
+        return body;
       });
     }
 
@@ -624,11 +638,16 @@
       pCtx.setTransform(pDPR, 0, 0, pDPR, 0, 0);
       if (bodies.length === 0) {
         buildBodies();
+      } else {
+        bodies.forEach((b) => {
+          b.x = Math.max(10, Math.min(pWidth - b.w - 10, b.x));
+          b.y = Math.max(10, Math.min(pHeight - b.h - 10, b.y));
+        });
       }
     };
 
     function dropAll() {
-      if (!pWidth || !pHeight) {
+      if (!pWidth || !pHeight || bodies.length === 0) {
         resizePhysicsCanvas();
       }
       bodies.forEach((b, i) => {
@@ -638,20 +657,25 @@
       });
     }
 
-    function stepPhysics() {
+    let lastPhysTime = performance.now();
+
+    function stepPhysics(now = performance.now()) {
+      const dt = Math.min(2.2, Math.max(0.25, (now - lastPhysTime) / 16.67));
+      lastPhysTime = now;
+
       if (pWidth > 0 && pHeight > 0 && bodies.length > 0) {
         pCtx.clearRect(0, 0, pWidth, pHeight);
 
-        const gravity = 0.28;
+        const gravity = 0.28 * dt;
         const bounce = 0.58;
-        const friction = 0.992;
+        const friction = Math.pow(0.992, dt);
 
         bodies.forEach((b) => {
           if (b === grabbedBody) return;
           b.vy += gravity;
           b.vx *= friction;
-          b.x += b.vx;
-          b.y += b.vy;
+          b.x += b.vx * dt;
+          b.y += b.vy * dt;
 
           if (b.x < 10) {
             b.x = 10;
@@ -735,35 +759,71 @@
 
     function getPhysPointer(e) {
       const rect = physicsCanvas.getBoundingClientRect();
-      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      const touch = e.touches && e.touches[0] ? e.touches[0] : (e.changedTouches && e.changedTouches[0] ? e.changedTouches[0] : null);
+      const clientX = touch ? touch.clientX : e.clientX;
+      const clientY = touch ? touch.clientY : e.clientY;
       return { x: clientX - rect.left, y: clientY - rect.top };
     }
 
-    physicsCanvas.addEventListener('mousedown', (e) => {
+    function handlePhysStart(e) {
+      if (!pWidth || !pHeight || bodies.length === 0) {
+        resizePhysicsCanvas();
+      }
       const pos = getPhysPointer(e);
-      grabbedBody = bodies.find((b) => pos.x >= b.x && pos.x <= b.x + b.w && pos.y >= b.y && pos.y <= b.y + b.h) || null;
+      const hitPad = e.touches ? 8 : 0;
+      grabbedBody =
+        bodies.find(
+          (b) =>
+            pos.x >= b.x - hitPad &&
+            pos.x <= b.x + b.w + hitPad &&
+            pos.y >= b.y - hitPad &&
+            pos.y <= b.y + b.h + hitPad
+        ) || null;
+
       if (grabbedBody) {
+        if (e.cancelable) e.preventDefault();
         grabOffset = { x: pos.x - grabbedBody.x, y: pos.y - grabbedBody.y };
         grabbedBody.vx = 0;
         grabbedBody.vy = 0;
+      } else {
+        // Tap empty canvas to give pills a playful upward bounce
+        bodies.forEach((b) => {
+          const cx = b.x + b.w / 2;
+          const cy = b.y + b.h / 2;
+          const dx = cx - pos.x;
+          const dy = cy - pos.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 140) {
+            b.vy = -5.5 - Math.random() * 2.5;
+            b.vx += (dx === 0 ? (Math.random() - 0.5) : Math.sign(dx)) * 2.2;
+          }
+        });
       }
-    });
+    }
 
-    window.addEventListener('mousemove', (e) => {
+    function handlePhysMove(e) {
       if (!grabbedBody) return;
+      if (e.cancelable) e.preventDefault();
       const pos = getPhysPointer(e);
       const nextX = Math.max(10, Math.min(pWidth - grabbedBody.w - 10, pos.x - grabOffset.x));
       const nextY = Math.max(10, Math.min(pHeight - grabbedBody.h - 10, pos.y - grabOffset.y));
-      grabbedBody.vx = (nextX - grabbedBody.x) * 0.45;
-      grabbedBody.vy = (nextY - grabbedBody.y) * 0.45;
+      grabbedBody.vx = Math.max(-18, Math.min(18, (nextX - grabbedBody.x) * 0.55));
+      grabbedBody.vy = Math.max(-18, Math.min(18, (nextY - grabbedBody.y) * 0.55));
       grabbedBody.x = nextX;
       grabbedBody.y = nextY;
-    });
+    }
 
-    window.addEventListener('mouseup', () => {
+    function handlePhysEnd() {
       grabbedBody = null;
-    });
+    }
+
+    physicsCanvas.addEventListener('mousedown', handlePhysStart);
+    window.addEventListener('mousemove', handlePhysMove);
+    window.addEventListener('mouseup', handlePhysEnd);
+    physicsCanvas.addEventListener('touchstart', handlePhysStart, { passive: false });
+    window.addEventListener('touchmove', handlePhysMove, { passive: false });
+    window.addEventListener('touchend', handlePhysEnd);
+    window.addEventListener('touchcancel', handlePhysEnd);
 
     if (physicsDropBtn) {
       physicsDropBtn.addEventListener('click', dropAll);
