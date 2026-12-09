@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Paragi Lad is a Node.js, Full-Stack & Shopify Software Engineer with 3.5+ years of experience building Express.js backend services, GraphQL and REST APIs, databases, and custom Shopify storefronts and Checkout Extensibility.">
-  <meta name="theme-color" content="#120f0d">
+  <meta name="theme-color" content="#efede7">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Paragi Lad — Node.js, Full-Stack &amp; Shopify Engineer | GraphQL &amp; REST">
   <meta property="og:description" content="3.5+ years of production experience across Node.js, Express.js, GraphQL/REST APIs, Firebase, MongoDB, and custom Shopify engineering.">
@@ -14,9 +14,9 @@
   <title>Paragi Lad — Node.js, Full-Stack &amp; Shopify Engineer | GraphQL &amp; REST</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/style.css">
-  <script src="/script.js" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css?v=9">
+  <script src="/script.js?v=9" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -74,9 +74,11 @@
   <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
 
   <header class="mobile-header">
-    <a class="wordmark" href="#overview" aria-label="Paragi Lad home">paragi<span>.</span></a>
+    <a class="wordmark" href="#overview" aria-label="Paragi Lad home">
+      <span class="monogram" aria-hidden="true">PL</span>paragi<span class="wordmark-dot">.</span>
+    </a>
     <div class="mobile-header-actions">
-      <button class="theme-toggle" type="button" aria-label="Toggle color theme" title="Switch light/dark theme">☀</button>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch light/dark theme">☾</button>
       <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
     </div>
     <nav class="mobile-nav" aria-label="Mobile navigation">
@@ -94,15 +96,23 @@
     <aside class="sidebar" aria-label="Profile and navigation">
       <div class="sidebar-top">
         <div class="sidebar-brand-row">
-          <a class="wordmark" href="#overview" aria-label="Paragi Lad home">paragi<span>.</span></a>
-          <button class="theme-toggle desktop-theme-toggle" type="button" aria-label="Toggle color theme" title="Switch light/dark theme">☀</button>
+          <a class="wordmark" href="#overview" aria-label="Paragi Lad home">
+            <span class="monogram" aria-hidden="true">PL</span>paragi<span class="wordmark-dot">.</span>
+          </a>
+          <button class="theme-toggle desktop-theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch light/dark theme">☾</button>
         </div>
 
-        <p class="status-pill"><span class="status-dot"></span> OPEN TO NODE.JS, BACKEND &amp; SHOPIFY ROLES · 3.5+ YRS</p>
+        <p class="status-pill"><span class="status-dot"></span> OPEN TO NODE.JS, BACKEND &amp; SHOPIFY ROLES</p>
 
         <h1 class="sidebar-name">Paragi Lad</h1>
         <p class="sidebar-role"><em>Node.js</em>, Full-Stack &amp; Shopify Engineer</p>
-        <p class="sidebar-summary">I build Node.js and Express backend services, GraphQL/REST API integrations, and custom Shopify storefronts. Based in Indore, India.</p>
+        <p class="sidebar-summary">I build Node.js and Express backend services, GraphQL/REST API integrations, and custom Shopify storefronts.</p>
+
+        <div class="sidebar-stats" aria-label="Quick profile highlights">
+          <div><span>EXPERIENCE</span><strong>3.5+ Yrs</strong></div>
+          <div><span>FOCUS</span><strong>Node · Shopify</strong></div>
+          <div><span>LOCATION</span><strong>Indore, IN</strong></div>
+        </div>
 
         <nav class="rail-nav" aria-label="Primary sections">
           <a class="rail-link active" href="#overview"><span>01</span>Overview &amp; Sandbox</a>
@@ -138,8 +148,8 @@
         <div class="sandbox-card" aria-label="Interactive Shopify and Node.js commerce pipeline simulator">
           <div class="sandbox-topbar">
             <div class="sandbox-title-wrap">
-              <span class="sandbox-dot"></span>
-              <span class="sandbox-label">INTERACTIVE COMMERCE PIPELINE · DRAG NODES OR TRIGGER EVENTS</span>
+              <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="sandbox-label">COMMERCE PIPELINE · DRAG NODES OR TRIGGER EVENTS</span>
             </div>
             <div class="sandbox-controls">
               <button class="sandbox-btn primary" type="button" id="sim-checkout-btn">Simulate Checkout</button>
@@ -163,12 +173,17 @@
       <section class="content-section" id="capabilities">
         <div class="section-header">
           <p class="section-eyebrow">02 / BACKEND &amp; E-COMMERCE CAPABILITIES</p>
-          <h2>Built for API reliability, extensibility <em>&amp;</em> scale.</h2>
+          <h2>Built for API reliability, <em>extensibility</em> &amp; scale.</h2>
         </div>
 
         <div class="bento-grid">
           <article class="bento-card">
-            <div class="bento-kicker"><span>01</span><span>NODE.JS, APIS &amp; DATA</span></div>
+            <div class="bento-kicker">
+              <span class="bento-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="8" rx="2"/><rect x="2" y="13" width="20" height="8" rx="2"/><path d="M6 7h.01M6 17h.01"/></svg>
+              </span>
+              <span>01 · NODE.JS, APIS &amp; DATA</span>
+            </div>
             <h3>Node.js Services, OAuth Apps &amp; Webhooks</h3>
             <p>Developing Express.js REST services, webhook-driven sync pipelines, custom OAuth apps, and REST-to-GraphQL migrations backed by Firebase, MongoDB, MySQL, and Airtable.</p>
             <ul class="pill-list">
@@ -181,7 +196,12 @@
           </article>
 
           <article class="bento-card">
-            <div class="bento-kicker"><span>02</span><span>CHECKOUT &amp; CONVERSION</span></div>
+            <div class="bento-kicker">
+              <span class="bento-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              </span>
+              <span>02 · CHECKOUT &amp; CONVERSION</span>
+            </div>
             <h3>Checkout Extensibility &amp; Shopify Functions</h3>
             <p>Migrating legacy <code>checkout.liquid</code> customizations to Checkout UI Extensions, plus custom discount, shipping, and payment rules with Shopify Functions.</p>
             <ul class="pill-list">
@@ -193,7 +213,12 @@
           </article>
 
           <article class="bento-card bento-wide">
-            <div class="bento-kicker"><span>03</span><span>STOREFRONT ARCHITECTURE &amp; PERFORMANCE</span></div>
+            <div class="bento-kicker">
+              <span class="bento-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+              </span>
+              <span>03 · STOREFRONT ARCHITECTURE &amp; PERFORMANCE</span>
+            </div>
             <div class="bento-wide-body">
               <div>
                 <h3>Online Store 2.0 &amp; Core Web Vitals</h3>
@@ -218,10 +243,10 @@
           <h2>3.5+ years shipping <em>production</em> code.</h2>
         </div>
 
-        <div class="hover-dim-list">
-          <article class="timeline-card">
+        <div class="timeline-rail hover-dim-list">
+          <article class="timeline-card timeline-current">
             <div class="timeline-meta">
-              <span>JUN 2023 — PRESENT</span>
+              <span class="timeline-badge">JUN 2023 — PRESENT</span>
               <span class="timeline-location">INDORE, INDIA</span>
             </div>
             <div class="timeline-body">
@@ -293,113 +318,149 @@
 
         <div class="project-list hover-dim-list" id="project-grid" aria-live="polite">
           <article class="case-card" data-project-id="anya" data-category="E-commerce engineering,Backend engineering">
-            <div class="case-top">
-              <span class="case-type">PROFESSIONAL · E-COMMERCE &amp; BACKEND</span>
-              <span class="case-domain">Women's Health &amp; Postpartum Care</span>
-            </div>
-            <div class="case-title-row">
-              <h3>Anya</h3>
-              <div class="case-actions">
-                <button class="case-inspect-btn" type="button" data-open-project="anya">Inspect architecture</button>
-                <a class="case-external" href="https://thisisanya.com" target="_blank" rel="noopener noreferrer">Live store ↗</a>
+            <div class="case-preview preview-anya" aria-hidden="true">
+              <div class="preview-chrome"><span>thisisanya.com</span><span class="preview-pill">GRAPHQL + WEBHOOKS</span></div>
+              <div class="preview-visual">
+                <div class="preview-chip-row"><span>Shopify Functions</span><span>→</span><span>Node.js + OAuth</span><span>→</span><span>Firebase / Airtable</span></div>
+                <div class="preview-metric-row"><span>Subscriptions &amp; Bundles</span><span>REST → GraphQL</span></div>
               </div>
             </div>
-            <p>Full-stack Shopify and Node.js engineering for a postpartum recovery D2C platform: built subscription workflows and custom bundles, authored custom discount/shipping/payment rules in Shopify Functions, built an OAuth custom app and Node.js backend services integrating Firebase and Airtable, and migrated REST Admin API calls to GraphQL.</p>
-            <div class="case-specs">
-              <div><span>ARCHITECTURE</span><strong>Shopify + Node.js Services</strong></div>
-              <div><span>APIs</span><strong>GraphQL Admin · Storefront · Customer</strong></div>
-              <div><span>INTEGRATIONS</span><strong>Firebase · Airtable · Recharge · Klaviyo</strong></div>
+            <div class="case-content">
+              <div class="case-top">
+                <span class="case-type">PROFESSIONAL · E-COMMERCE &amp; BACKEND</span>
+                <span class="case-domain">Women's Health &amp; Postpartum Care</span>
+              </div>
+              <div class="case-title-row">
+                <h3>Anya</h3>
+                <div class="case-actions">
+                  <button class="case-inspect-btn" type="button" data-open-project="anya">Inspect architecture</button>
+                  <a class="case-external" href="https://thisisanya.com" target="_blank" rel="noopener noreferrer">Live store ↗</a>
+                </div>
+              </div>
+              <p>Full-stack Shopify and Node.js engineering for a postpartum recovery D2C platform: built subscription workflows and custom bundles, authored custom discount/shipping/payment rules in Shopify Functions, built an OAuth custom app and Node.js backend services integrating Firebase and Airtable, and migrated REST Admin API calls to GraphQL.</p>
+              <div class="case-specs">
+                <div><span>ARCHITECTURE</span><strong>Shopify + Node.js Services</strong></div>
+                <div><span>APIs</span><strong>GraphQL Admin · Storefront · Customer</strong></div>
+                <div><span>INTEGRATIONS</span><strong>Firebase · Airtable · Recharge · Klaviyo</strong></div>
+              </div>
+              <ul class="pill-list">
+                <li>Shopify</li>
+                <li>Liquid</li>
+                <li>Node.js</li>
+                <li>GraphQL</li>
+                <li>Shopify Functions</li>
+                <li>Firebase</li>
+                <li>Airtable</li>
+                <li>OAuth</li>
+                <li>Recharge</li>
+                <li>Klaviyo</li>
+              </ul>
             </div>
-            <ul class="pill-list">
-              <li>Shopify</li>
-              <li>Liquid</li>
-              <li>Node.js</li>
-              <li>GraphQL</li>
-              <li>Shopify Functions</li>
-              <li>Firebase</li>
-              <li>Airtable</li>
-              <li>OAuth</li>
-              <li>Recharge</li>
-              <li>Klaviyo</li>
-            </ul>
           </article>
 
           <article class="case-card" data-project-id="stoga" data-category="E-commerce engineering">
-            <div class="case-top">
-              <span class="case-type">PROFESSIONAL · E-COMMERCE</span>
-              <span class="case-domain">D2C Fitness Brand</span>
-            </div>
-            <div class="case-title-row">
-              <h3>Stoga Fitness</h3>
-              <div class="case-actions">
-                <button class="case-inspect-btn" type="button" data-open-project="stoga">Inspect architecture</button>
-                <a class="case-external" href="https://stoga.fit/?preview_theme_id=159610994906&amp;pb=0" target="_blank" rel="noopener noreferrer">Live store ↗</a>
+            <div class="case-preview preview-stoga" aria-hidden="true">
+              <div class="preview-chrome"><span>stoga.fit</span><span class="preview-pill">ONLINE STORE 2.0</span></div>
+              <div class="preview-visual">
+                <div class="preview-chip-row"><span>JSON Templates</span><span>·</span><span>Metafields</span><span>·</span><span>Core Web Vitals</span></div>
+                <div class="preview-metric-row"><span>Lazy Loading &amp; Asset Optimization</span><span>Cross-Device QA</span></div>
               </div>
             </div>
-            <p>Customized Shopify themes using Online Store 2.0 architecture (JSON templates, modular sections, blocks, and metafields) to match final design-team specs. Configured collections, navigation, and launch apps while improving Core Web Vitals through image optimization, lazy loading, and unused script removal.</p>
-            <div class="case-specs">
-              <div><span>ARCHITECTURE</span><strong>Online Store 2.0 (JSON + Liquid)</strong></div>
-              <div><span>PERFORMANCE</span><strong>Core Web Vitals Optimization</strong></div>
-              <div><span>QA</span><strong>Cross-device Launch Readiness</strong></div>
+            <div class="case-content">
+              <div class="case-top">
+                <span class="case-type">PROFESSIONAL · E-COMMERCE</span>
+                <span class="case-domain">D2C Fitness Brand</span>
+              </div>
+              <div class="case-title-row">
+                <h3>Stoga Fitness</h3>
+                <div class="case-actions">
+                  <button class="case-inspect-btn" type="button" data-open-project="stoga">Inspect architecture</button>
+                  <a class="case-external" href="https://stoga.fit/?preview_theme_id=159610994906&amp;pb=0" target="_blank" rel="noopener noreferrer">Live store ↗</a>
+                </div>
+              </div>
+              <p>Customized Shopify themes using Online Store 2.0 architecture (JSON templates, modular sections, blocks, and metafields) to match final design-team specs. Configured collections, navigation, and launch apps while improving Core Web Vitals through image optimization, lazy loading, and unused script removal.</p>
+              <div class="case-specs">
+                <div><span>ARCHITECTURE</span><strong>Online Store 2.0 (JSON + Liquid)</strong></div>
+                <div><span>PERFORMANCE</span><strong>Core Web Vitals Optimization</strong></div>
+                <div><span>QA</span><strong>Cross-device Launch Readiness</strong></div>
+              </div>
+              <ul class="pill-list">
+                <li>Shopify</li>
+                <li>Liquid</li>
+                <li>Online Store 2.0</li>
+                <li>JavaScript</li>
+                <li>Metafields</li>
+                <li>Core Web Vitals</li>
+              </ul>
             </div>
-            <ul class="pill-list">
-              <li>Shopify</li>
-              <li>Liquid</li>
-              <li>Online Store 2.0</li>
-              <li>JavaScript</li>
-              <li>Metafields</li>
-              <li>Core Web Vitals</li>
-            </ul>
           </article>
 
           <article class="case-card" data-project-id="le-tien" data-category="Custom development">
-            <div class="case-top">
-              <span class="case-type">PROFESSIONAL · CUSTOM DEVELOPMENT</span>
-              <span class="case-domain">Guided Merchandising</span>
-            </div>
-            <div class="case-title-row">
-              <h3>Le-Tien</h3>
-              <div class="case-actions">
-                <button class="case-inspect-btn" type="button" data-open-project="le-tien">Inspect architecture</button>
+            <div class="case-preview preview-letien" aria-hidden="true">
+              <div class="preview-chrome"><span>le-tien · custom flow</span><span class="preview-pill">INTERACTIVE UI</span></div>
+              <div class="preview-visual">
+                <div class="preview-chip-row"><span>01 Style</span><span>→</span><span>02 Metal</span><span>→</span><span>03 Enquiry</span></div>
+                <div class="preview-metric-row"><span>Guided Jewellery Questionnaire</span><span>Responsive Flow</span></div>
               </div>
             </div>
-            <p>Built a custom guided jewellery questionnaire to capture customer preferences in a responsive multi-step UI and translate selections into a tailored storefront enquiry flow.</p>
-            <div class="case-specs">
-              <div><span>PATTERN</span><strong>Multi-step Guided Flow</strong></div>
-              <div><span>PLATFORM</span><strong>Shopify Storefront</strong></div>
+            <div class="case-content">
+              <div class="case-top">
+                <span class="case-type">PROFESSIONAL · CUSTOM DEVELOPMENT</span>
+                <span class="case-domain">Guided Merchandising</span>
+              </div>
+              <div class="case-title-row">
+                <h3>Le-Tien</h3>
+                <div class="case-actions">
+                  <button class="case-inspect-btn" type="button" data-open-project="le-tien">Inspect architecture</button>
+                </div>
+              </div>
+              <p>Built a custom guided jewellery questionnaire to capture customer preferences in a responsive multi-step UI and translate selections into a tailored storefront enquiry flow.</p>
+              <div class="case-specs">
+                <div><span>PATTERN</span><strong>Multi-step Guided Flow</strong></div>
+                <div><span>PLATFORM</span><strong>Shopify Storefront</strong></div>
+              </div>
+              <ul class="pill-list">
+                <li>JavaScript</li>
+                <li>Shopify</li>
+                <li>HTML5</li>
+                <li>CSS3</li>
+              </ul>
             </div>
-            <ul class="pill-list">
-              <li>JavaScript</li>
-              <li>Shopify</li>
-              <li>HTML5</li>
-              <li>CSS3</li>
-            </ul>
           </article>
 
           <article class="case-card" data-project-id="task-manager" data-category="Backend engineering">
-            <div class="case-top">
-              <span class="case-type">PERSONAL · BACKEND API</span>
-              <span class="case-domain">REST Service</span>
-            </div>
-            <div class="case-title-row">
-              <h3>Task Manager API</h3>
-              <div class="case-actions">
-                <button class="case-inspect-btn" type="button" data-open-project="task-manager">Inspect architecture</button>
+            <div class="case-preview preview-api" aria-hidden="true">
+              <div class="preview-chrome"><span>node-express-rest-api</span><span class="preview-pill">200 OK</span></div>
+              <div class="preview-visual">
+                <div class="preview-chip-row"><span>POST /users/login</span><span>·</span><span>GET /tasks</span><span>·</span><span>bcrypt + MongoDB</span></div>
+                <div class="preview-metric-row"><span>Mongoose Schemas</span><span>Express Router</span></div>
               </div>
             </div>
-            <p>REST API for user authentication and task workflows built with Node.js, Express.js, MongoDB, Mongoose, and bcrypt password hashing.</p>
-            <div class="case-specs">
-              <div><span>RUNTIME</span><strong>Node.js + Express.js</strong></div>
-              <div><span>DATA &amp; AUTH</span><strong>MongoDB · Mongoose · bcrypt</strong></div>
+            <div class="case-content">
+              <div class="case-top">
+                <span class="case-type">PERSONAL · BACKEND API</span>
+                <span class="case-domain">REST Service</span>
+              </div>
+              <div class="case-title-row">
+                <h3>Task Manager API</h3>
+                <div class="case-actions">
+                  <button class="case-inspect-btn" type="button" data-open-project="task-manager">Inspect architecture</button>
+                </div>
+              </div>
+              <p>REST API for user authentication and task workflows built with Node.js, Express.js, MongoDB, Mongoose, and bcrypt password hashing.</p>
+              <div class="case-specs">
+                <div><span>RUNTIME</span><strong>Node.js + Express.js</strong></div>
+                <div><span>DATA &amp; AUTH</span><strong>MongoDB · Mongoose · bcrypt</strong></div>
+              </div>
+              <ul class="pill-list">
+                <li>Node.js</li>
+                <li>Express.js</li>
+                <li>MongoDB</li>
+                <li>Mongoose</li>
+                <li>bcrypt</li>
+                <li>REST APIs</li>
+              </ul>
             </div>
-            <ul class="pill-list">
-              <li>Node.js</li>
-              <li>Express.js</li>
-              <li>MongoDB</li>
-              <li>Mongoose</li>
-              <li>bcrypt</li>
-              <li>REST APIs</li>
-            </ul>
           </article>
         </div>
       </section>
@@ -412,7 +473,10 @@
 
         <div class="stack-grid">
           <div class="stack-card">
-            <h3>Languages, Backend &amp; Data</h3>
+            <div class="stack-card-head">
+              <h3>Languages, Backend &amp; Data</h3>
+              <span>17</span>
+            </div>
             <ul class="pill-list">
               <li>Node.js</li>
               <li>Express.js</li>
@@ -435,7 +499,10 @@
           </div>
 
           <div class="stack-card">
-            <h3>Shopify &amp; E-Commerce</h3>
+            <div class="stack-card-head">
+              <h3>Shopify &amp; E-Commerce</h3>
+              <span>17</span>
+            </div>
             <ul class="pill-list">
               <li>Shopify</li>
               <li>Liquid</li>
@@ -458,7 +525,10 @@
           </div>
 
           <div class="stack-card">
-            <h3>Tools &amp; Practices</h3>
+            <div class="stack-card-head">
+              <h3>Tools &amp; Practices</h3>
+              <span>12</span>
+            </div>
             <ul class="pill-list">
               <li>Git</li>
               <li>GitHub</li>

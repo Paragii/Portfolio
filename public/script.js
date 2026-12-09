@@ -4,9 +4,9 @@ const themeMeta = document.querySelector('meta[name="theme-color"]');
 
 function applyTheme(theme) {
   root.setAttribute("data-theme", theme);
-  localStorage.setItem("portfolio-theme", theme);
+  localStorage.setItem("portfolio-theme-v2", theme);
   if (themeMeta) {
-    themeMeta.setAttribute("content", theme === "light" ? "#f4ece1" : "#120f0d");
+    themeMeta.setAttribute("content", theme === "light" ? "#efede7" : "#0c0d0f");
   }
   themeButtons.forEach(btn => {
     btn.textContent = theme === "light" ? "☾" : "☀";
@@ -14,9 +14,11 @@ function applyTheme(theme) {
   });
 }
 
-const savedTheme = localStorage.getItem("portfolio-theme");
+const savedTheme = localStorage.getItem("portfolio-theme-v2");
 if (savedTheme === "light" || savedTheme === "dark") {
   applyTheme(savedTheme);
+} else {
+  applyTheme("light");
 }
 
 themeButtons.forEach(btn => {
@@ -395,13 +397,13 @@ if (canvas && canvas.getContext) {
   function getPalette() {
     const isLight = root.getAttribute("data-theme") === "light";
     return {
-      card: isLight ? "#fffcf7" : "#1b1714",
-      border: isLight ? "rgba(36,25,20,0.18)" : "rgba(244,237,228,0.16)",
-      accent: isLight ? "#9a5b32" : "#e08a4b",
-      green: isLight ? "#228b5d" : "#38c186",
-      text: isLight ? "#241914" : "#f4ede4",
-      sub: isLight ? "#826754" : "#b5a697",
-      line: isLight ? "rgba(154,91,50,0.28)" : "rgba(224,138,75,0.28)"
+      card: isLight ? "#ffffff" : "#14161a",
+      border: isLight ? "rgba(17,19,21,0.2)" : "rgba(244,245,246,0.16)",
+      accent: isLight ? "#125843" : "#34d399",
+      green: isLight ? "#059669" : "#34d399",
+      text: isLight ? "#111315" : "#f4f5f6",
+      sub: isLight ? "#525964" : "#a1a8b3",
+      line: isLight ? "rgba(18,88,67,0.34)" : "rgba(52,211,153,0.28)"
     };
   }
 
@@ -524,7 +526,7 @@ if (canvas && canvas.getContext) {
       ctx.fillText(node.label, node.x, node.y - (compact ? 6 : 8), boxW - 10);
 
       ctx.fillStyle = isSelected ? pal.accent : pal.sub;
-      ctx.font = compact ? '500 8.5px "JetBrains Mono", monospace' : '500 9.5px "JetBrains Mono", monospace';
+      ctx.font = compact ? '500 8.5px "IBM Plex Mono", monospace' : '500 9.5px "IBM Plex Mono", monospace';
       ctx.fillText(node.sub, node.x, node.y + (compact ? 8 : 9), boxW - 10);
     });
 
