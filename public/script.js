@@ -54,20 +54,111 @@
   updateScrollProgress();
 
   // --------------------------------------------------------------------------
-  // Mobile Menu
+  // Mobile Menu (Outside click/tap closes + background click/scroll lock)
   // --------------------------------------------------------------------------
   const menuToggle = document.querySelector('.menu-toggle');
   const mobileNav = document.querySelector('.mobile-nav');
+  const menuBackdrop = document.getElementById('menu-backdrop');
+  const backgroundRegions = document.querySelectorAll('main, footer');
+
   if (menuToggle && mobileNav) {
-    menuToggle.addEventListener('click', () => {
-      const open = mobileNav.classList.toggle('open');
+    let blockGhostClicksUntil = 0;
+
+    const isInsideMenuOrToggle = (target) =>
+      Boolean(target && (mobileNav.contains(target) || menuToggle.contains(target)));
+
+    const preventBgScroll = (e) => {
+      if (!mobileNav.classList.contains('open')) return;
+      if (!mobileNav.contains(e.target) && e.cancelable) {
+        e.preventDefault();
+      }
+    };
+
+    const setMenuOpen = (open) => {
+      const currentlyOpen = mobileNav.classList.contains('open');
+      if (open === currentlyOpen) return;
+
+      mobileNav.classList.toggle('open', open);
       menuToggle.setAttribute('aria-expanded', String(open));
+      menuToggle.textContent = open ? 'Close' : 'Menu';
+
+      if (menuBackdrop) {
+        menuBackdrop.hidden = !open;
+      }
+
+      backgroundRegions.forEach((region) => {
+        region.inert = open;
+      });
+
+      root.classList.toggle('menu-open', open);
+      document.body.classList.toggle('menu-open', open);
+    };
+
+    menuToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setMenuOpen(!mobileNav.classList.contains('open'));
     });
+
     mobileNav.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => {
-        mobileNav.classList.remove('open');
-        menuToggle.setAttribute('aria-expanded', 'false');
+        setMenuOpen(false);
       });
+    });
+
+    // Block background pointer/touch/click interactions while menu is open,
+    // and swallow delayed synthetic clicks so nothing underneath gets triggered.
+    const guardOutsideInteraction = (e) => {
+      if (!mobileNav.classList.contains('open')) return;
+      if (!isInsideMenuOrToggle(e.target)) {
+        e.stopPropagation();
+      }
+    };
+
+    document.addEventListener('pointerdown', guardOutsideInteraction, true);
+    document.addEventListener('mousedown', guardOutsideInteraction, true);
+    document.addEventListener('touchstart', guardOutsideInteraction, true);
+
+    document.addEventListener(
+      'click',
+      (e) => {
+        if (Date.now() < blockGhostClicksUntil) {
+          e.preventDefault();
+          e.stopPropagation();
+          return;
+        }
+        if (mobileNav.classList.contains('open') && !isInsideMenuOrToggle(e.target)) {
+          e.preventDefault();
+          e.stopPropagation();
+          blockGhostClicksUntil = Date.now() + 350;
+          setMenuOpen(false);
+        }
+      },
+      true
+    );
+
+    if (menuBackdrop) {
+      menuBackdrop.addEventListener('touchend', (e) => {
+        if (!mobileNav.classList.contains('open')) return;
+        if (e.cancelable) e.preventDefault();
+        blockGhostClicksUntil = Date.now() + 350;
+        setMenuOpen(false);
+      });
+    }
+
+    window.addEventListener('touchmove', preventBgScroll, { passive: false });
+    window.addEventListener('wheel', preventBgScroll, { passive: false });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobileNav.classList.contains('open')) {
+        setMenuOpen(false);
+        menuToggle.focus();
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 820 && mobileNav.classList.contains('open')) {
+        setMenuOpen(false);
+      }
     });
   }
 
@@ -316,10 +407,10 @@
 
     const nodes = [
       { id: 'storefront', label: 'Storefront', sub: 'Liquid & JS', rx: 0.14, ry: 0.5, mrx: 0.5, mry: 0.14, color: '#ff5a36' },
-      { id: 'checkout', label: 'Checkout UI', sub: 'Validation', rx: 0.42, ry: 0.25, mrx: 0.26, mry: 0.39, color: '#f5b700' },
-      { id: 'functions', label: 'Functions', sub: 'Cart Rules', rx: 0.42, ry: 0.75, mrx: 0.74, mry: 0.39, color: '#a78bfa' },
-      { id: 'nodeapi', label: 'Node.js API', sub: 'REST & Auth', rx: 0.71, ry: 0.5, mrx: 0.5, mry: 0.63, color: '#2563eb' },
-      { id: 'database', label: 'Firebase / Airtable', sub: 'Order Sync', rx: 0.9, ry: 0.5, mrx: 0.5, mry: 0.87, color: '#10b981' },
+      { id: 'checkout', label: 'Checkout UI', sub: 'Validation', rx: 0.4, ry: 0.25, mrx: 0.26, mry: 0.39, color: '#f5b700' },
+      { id: 'functions', label: 'Functions', sub: 'Cart Rules', rx: 0.4, ry: 0.75, mrx: 0.74, mry: 0.39, color: '#a78bfa' },
+      { id: 'nodeapi', label: 'Node.js API', sub: 'REST & Auth', rx: 0.65, ry: 0.5, mrx: 0.5, mry: 0.63, color: '#2563eb' },
+      { id: 'database', label: 'Firebase / Airtable', sub: 'Order Sync', rx: 0.86, ry: 0.5, mrx: 0.5, mry: 0.87, color: '#10b981' },
     ];
 
     const edges = [
@@ -335,12 +426,33 @@
       [1, 3],
     ];
 
+    function getNodeSize(n) {
+      const compact = width < 640;
+      const labelFont = `700 ${compact ? 11 : 12}px "Plus Jakarta Sans", sans-serif`;
+      const subFont = `500 ${compact ? 9.5 : 10.5}px "IBM Plex Mono", monospace`;
+      ctx.font = labelFont;
+      const labelW = ctx.measureText(n.label).width;
+      ctx.font = subFont;
+      const subW = ctx.measureText(n.sub).width;
+      const minW = compact ? 102 : 118;
+      const maxW = compact ? Math.max(minW, width - 24) : 190;
+      const boxW = Math.min(maxW, Math.max(minW, Math.ceil(Math.max(labelW, subW)) + 34));
+      const boxH = compact ? 42 : 46;
+      return { compact, boxW, boxH, labelFont, subFont };
+    }
+
     function computePositions() {
       const mobile = width < 640;
       nodes.forEach((n) => {
+        const { boxW, boxH } = getNodeSize(n);
+        const padX = boxW / 2 + 8;
+        const padY = boxH / 2 + 6;
         if (!n.customPos) {
-          n.x = (mobile ? n.mrx : n.rx) * width;
-          n.y = (mobile ? n.mry : n.ry) * height;
+          n.x = Math.max(padX, Math.min(width - padX, (mobile ? n.mrx : n.rx) * width));
+          n.y = Math.max(padY, Math.min(height - padY, (mobile ? n.mry : n.ry) * height));
+        } else {
+          n.x = Math.max(padX, Math.min(width - padX, n.x));
+          n.y = Math.max(padY, Math.min(height - padY, n.y));
         }
       });
     }
@@ -384,9 +496,7 @@
     }
 
     function drawNode(n) {
-      const compact = width < 640;
-      const boxW = compact ? Math.min(114, Math.max(96, Math.floor((width - 36) / 2))) : 120;
-      const boxH = compact ? 42 : 46;
+      const { compact, boxW, boxH, labelFont, subFont } = getNodeSize(n);
       const x = n.x - boxW / 2;
       const y = n.y - boxH / 2;
 
@@ -409,11 +519,11 @@
       ctx.fill();
 
       ctx.fillStyle = '#f5f2eb';
-      ctx.font = `700 ${compact ? 11 : 12}px "Plus Jakarta Sans", sans-serif`;
+      ctx.font = labelFont;
       ctx.fillText(n.label, x + 22, y + (compact ? 17 : 19));
 
       ctx.fillStyle = '#a4abb8';
-      ctx.font = `500 ${compact ? 9.5 : 10.5}px "IBM Plex Mono", monospace`;
+      ctx.font = subFont;
       ctx.fillText(n.sub, x + 22, y + (compact ? 32 : 35));
     }
 
@@ -506,7 +616,13 @@
     function handlePointerDown(e) {
       const pos = getPointerPos(e);
       const hitPad = e.touches ? 10 : 0;
-      const hit = nodes.find((n) => Math.abs(pos.x - n.x) < 62 + hitPad && Math.abs(pos.y - n.y) < 25 + hitPad);
+      const hit = nodes.find((n) => {
+        const { boxW, boxH } = getNodeSize(n);
+        return (
+          Math.abs(pos.x - n.x) < boxW / 2 + hitPad &&
+          Math.abs(pos.y - n.y) < boxH / 2 + hitPad
+        );
+      });
       if (hit) {
         if (e.cancelable) e.preventDefault();
         draggingNode = hit;
@@ -520,9 +636,12 @@
       if (!draggingNode) return;
       if (e.cancelable) e.preventDefault();
       const pos = getPointerPos(e);
+      const { boxW, boxH } = getNodeSize(draggingNode);
+      const padX = boxW / 2 + 8;
+      const padY = boxH / 2 + 6;
       draggingNode.customPos = true;
-      draggingNode.x = Math.max(66, Math.min(width - 66, pos.x - dragOffset.x));
-      draggingNode.y = Math.max(28, Math.min(height - 28, pos.y - dragOffset.y));
+      draggingNode.x = Math.max(padX, Math.min(width - padX, pos.x - dragOffset.x));
+      draggingNode.y = Math.max(padY, Math.min(height - padY, pos.y - dragOffset.y));
     }
 
     function handlePointerUp() {
