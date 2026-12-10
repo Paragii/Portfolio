@@ -82,6 +82,20 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+html.menu-open,
+body.menu-open {
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+}
+
+body.menu-open main,
+body.menu-open footer,
+body.menu-open .brand-lockup,
+body.menu-open .theme-toggle {
+  pointer-events: none;
+}
+
 section[id] {
   scroll-margin-top: 84px;
 }
@@ -328,10 +342,23 @@ button {
   padding: 1rem 1.25rem 1.35rem;
   background: var(--paper-alt);
   border-top: 2px solid var(--border);
+  max-height: calc(100dvh - 74px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
 }
 
 .mobile-nav.open {
   display: flex;
+}
+
+.menu-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 85;
+  background: rgba(16, 18, 22, 0.48);
+  backdrop-filter: blur(2px);
+  touch-action: none;
 }
 
 .mobile-nav a {
