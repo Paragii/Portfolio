@@ -27,8 +27,8 @@ const projects = [
     id: "anya",
     category: "E-commerce engineering, Backend engineering",
     title: "Anya",
-    summary: "Engineered subscription workflows, custom bundles, and custom discount and shipping logic via Shopify Functions. Built Node.js backend services integrating Shopify with Firebase, Airtable, Storefront & Customer Account APIs, and migrated REST Admin API calls to GraphQL.",
-    technologies: ["Shopify", "Liquid", "Node.js", "Express.js", "GraphQL", "Shopify Functions", "Firebase", "Airtable", "Recharge", "Klaviyo"],
+    summary: "Engineered the 18-month subscription box workflow and custom Recharge portal widget (SDK 1.88.0), maintained Shopify Admin GraphQL (2026-10) order/inventory/fulfillment flows, integrated 5+ services (Shopify, Firebase, Recharge, Airtable, Klaviyo, Nodemailer SMTP), and upgraded Cloud Functions v1 to v2 on Node 24 (52 to 28 active exports).",
+    technologies: ["Shopify", "Liquid", "Node.js", "Express.js", "GraphQL Admin", "Cloud Functions v2", "Firebase", "Airtable", "Recharge", "Klaviyo", "SMTP"],
     type: "Professional project",
     link: "https://thisisanya.com"
   },

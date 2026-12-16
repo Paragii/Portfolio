@@ -16,8 +16,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/style.css?v=21">
-  <script src="/script.js?v=21" defer></script>
+  <link rel="stylesheet" href="/style.css?v=24">
+  <script src="/script.js?v=24" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -142,7 +142,7 @@
         <div class="workbench" aria-label="Interactive engineering workbench">
           <div class="workbench-tabs" role="tablist" aria-label="Workbench modes">
             <button class="wb-tab active" type="button" data-wb="pipeline" role="tab" aria-selected="true">01 · Pipeline</button>
-            <button class="wb-tab" type="button" data-wb="api" role="tab" aria-selected="false">02 · Live API</button>
+            <button class="wb-tab" type="button" data-wb="api" role="tab" aria-selected="false">02 · API Demo</button>
             <button class="wb-tab" type="button" data-wb="physics" role="tab" aria-selected="false">03 · Skill Toybox</button>
           </div>
 
@@ -166,9 +166,10 @@
 
           <div class="wb-pane" id="wb-api" role="tabpanel" hidden>
             <div class="wb-bar">
-              <span>NODE.JS + SHOPIFY GRAPHQL RUNNER</span>
+              <span>INTERACTIVE API WORKFLOW DEMO</span>
               <div class="wb-actions">
-                <button class="mini-btn btn-coral" type="button" id="run-api-btn">Run Request ▶</button>
+                <span class="demo-pill">SIMULATED DEMO</span>
+                <button class="mini-btn btn-coral" type="button" id="run-api-btn">Run Demo ▶</button>
               </div>
             </div>
             <div class="api-pane-body">
@@ -179,8 +180,8 @@
   <span class="c-kw">return</span> res.<span class="c-fn">status</span>(200).<span class="c-fn">json</span>({ synced: <span class="c-kw">true</span> });
 });</code></pre>
               <div class="api-output" id="api-output" aria-live="polite">
-                <span>RESPONSE · CLICK "RUN REQUEST"</span>
-                <pre>{ "status": "idle", "hint": "Test live GraphQL + Webhook simulation" }</pre>
+                <span>SIMULATED OUTPUT · CLICK "RUN DEMO"</span>
+                <pre>{ "mode": "frontend-simulation", "hint": "Click Run Demo to preview sample webhook payloads" }</pre>
               </div>
             </div>
           </div>
@@ -272,22 +273,40 @@
                     <span class="tag-outline">E-COMMERCE &amp; BACKEND</span>
                   </div>
                   <h3>Anya — Women's Health &amp; Postpartum Care</h3>
-                  <p>Full-stack Shopify and Node.js engineering for a postpartum recovery D2C platform: built subscription workflows and custom bundles, authored custom discount, shipping, and payment rules in Shopify Functions, built a custom Shopify app and Node.js backend services integrating Firebase and Airtable, and migrated REST Admin API calls to GraphQL.</p>
+                  <p>Full-stack Shopify and Node.js engineering for a postpartum recovery D2C platform: integrated 5+ services (Shopify, Firebase, Recharge, Airtable, Klaviyo, SMTP), built the 18-month subscription box portal widget (Recharge SDK 1.88.0), upgraded the backend from Cloud Functions v1 to v2 on Node 24 (52 → 28 active exports), and maintained Shopify Admin GraphQL (2026-10) workflows.</p>
+                  <div class="impact-strip" aria-label="Measurable scope and engineering outcomes">
+                    <div class="impact-cell">
+                      <strong>5+</strong>
+                      <span>Integrations (Shopify, Firebase, Recharge, Airtable, Klaviyo, SMTP)</span>
+                    </div>
+                    <div class="impact-cell">
+                      <strong>28 Functions</strong>
+                      <span>Cloud Functions v2 (Node 24) for webhooks, queues &amp; crons (from 52)</span>
+                    </div>
+                    <div class="impact-cell">
+                      <strong>Recharge + GQL</strong>
+                      <span>18-month box portal widget (SDK 1.88.0) &amp; Shopify GraphQL Admin (2026-10)</span>
+                    </div>
+                    <div class="impact-cell">
+                      <strong>v1 → v2</strong>
+                      <span>Upgraded Cloud Functions to Node 24 2nd Gen, SendGrid → SMTP &amp; automated sync</span>
+                    </div>
+                  </div>
                   <ul class="dossier-bullets">
-                    <li>Implemented subscription workflows, custom bundles, and storefront functionality using Shopify Liquid, Recharge, Klaviyo, and GraphQL.</li>
-                    <li>Created custom discount, shipping, and payment rules using Shopify Functions to meet evolving business logic.</li>
-                    <li>Developed Node.js and Express.js backend services integrating Shopify with Firebase, Airtable, and third-party APIs.</li>
-                    <li>Migrated REST Admin API calls to GraphQL, used Storefront &amp; Customer Account APIs, and built a custom Shopify app.</li>
+                    <li>Engineered the 18-month per-month subscription box workflow and custom Recharge portal widget (API &amp; Storefront SDK 1.88.0) paired with Shopify Liquid.</li>
+                    <li>Built and operated 28 Firebase Cloud Functions v2 (Node 24) handling webhooks, queues, and scheduled crons across Shopify, Firebase, Airtable, Klaviyo (2026-10-15), and Nodemailer SMTP.</li>
+                    <li>Implemented Shopify Admin GraphQL (2026-10) order editing (<code>orderEditBegin</code> / <code>orderEditAddVariant</code> / <code>orderEditCommit</code>), inventory adjustments, and partial fulfillments alongside REST cron sync.</li>
+                    <li>Executed the Cloud Functions v1 → v2 (2nd Gen) Node 24 upgrade, migrated SendGrid email delivery to Nodemailer SMTP, and streamlined legacy exports from 52 down to 28.</li>
                   </ul>
                   <ul class="chip-row" aria-label="Technologies used">
-                    <li>Shopify</li><li>Liquid</li><li>Node.js</li><li>Express.js</li><li>GraphQL</li><li>Shopify Functions</li><li>Firebase</li><li>Airtable</li><li>Recharge</li><li>Klaviyo</li>
+                    <li>Shopify</li><li>Liquid</li><li>Node.js</li><li>Express.js</li><li>GraphQL Admin</li><li>Cloud Functions v2</li><li>Firebase</li><li>Airtable</li><li>Recharge</li><li>Klaviyo</li><li>SMTP</li>
                   </ul>
                 </div>
                 <div class="dossier-side">
                   <div class="spec-box">
-                    <div><span>ARCHITECTURE</span><strong>Shopify + Node.js Services</strong></div>
-                    <div><span>APIs</span><strong>GraphQL Admin · Storefront · Customer</strong></div>
-                    <div><span>INTEGRATIONS</span><strong>Firebase · Airtable · Recharge · Klaviyo</strong></div>
+                    <div><span>ARCHITECTURE</span><strong>Shopify + Node 24 Cloud Functions v2 (28)</strong></div>
+                    <div><span>APIs</span><strong>Shopify Admin GraphQL (2026-10) · Recharge SDK</strong></div>
+                    <div><span>INTEGRATIONS</span><strong>Firebase · Airtable · Recharge · Klaviyo · SMTP</strong></div>
                   </div>
                   <a class="tactile-btn btn-ink" href="https://thisisanya.com" target="_blank" rel="noopener noreferrer">Visit Live Store ↗</a>
                   <button class="dossier-next-btn" type="button" data-next-deck="stoga"><span>Next Project: Stoga Fitness</span><span class="next-arrow" aria-hidden="true">→</span></button>
@@ -483,47 +502,110 @@
         <div class="band-head">
           <div>
             <p class="eyebrow">04 / TECHNICAL STACK</p>
-            <h2>Full Production Toolkit</h2>
+            <h2>Core Engineering Priorities</h2>
           </div>
-          <div class="filter-group" role="tablist" aria-label="Filter stack categories">
-            <button class="stack-tab active" type="button" data-stack="all" role="tab" aria-selected="true">All (44)</button>
-            <button class="stack-tab" type="button" data-stack="backend" role="tab" aria-selected="false">Backend &amp; Data</button>
-            <button class="stack-tab" type="button" data-stack="shopify" role="tab" aria-selected="false">Shopify</button>
-            <button class="stack-tab" type="button" data-stack="tools" role="tab" aria-selected="false">Tools</button>
-          </div>
+          <p class="stack-sublead">Ranked by daily production impact; supporting tools remain accessible below.</p>
         </div>
 
-        <div class="stack-matrix">
-          <div class="stack-panel" data-stack-group="backend">
-            <div class="stack-panel-head">
-              <h3>Languages, Backend &amp; Data</h3>
-              <span>15</span>
+        <ol class="core-stack-grid" aria-label="Prioritized core engineering skills">
+          <li class="core-skill tone-coral">
+            <span class="core-rank">01</span>
+            <div>
+              <h3>Node.js &amp; Express.js</h3>
+              <p>Production REST services, HMAC-verified webhook listeners, and middleware integrations.</p>
             </div>
-            <ul class="chip-row">
-              <li>Node.js</li><li>Express.js</li><li>JavaScript (ES6+)</li><li>REST APIs</li><li>GraphQL</li><li>MongoDB</li><li>Mongoose</li><li>MySQL</li><li>Firebase</li><li>Firestore</li><li>Cloud Functions</li><li>Airtable</li><li>JSON</li><li>HTML5</li><li>CSS3</li>
-            </ul>
-          </div>
+          </li>
+          <li class="core-skill tone-gold">
+            <span class="core-rank">02</span>
+            <div>
+              <h3>JavaScript (ES6+)</h3>
+              <p>Modular storefront interactivity, async data pipelines, and performance-conscious DOM code.</p>
+            </div>
+          </li>
+          <li class="core-skill tone-cobalt">
+            <span class="core-rank">03</span>
+            <div>
+              <h3>REST APIs &amp; GraphQL</h3>
+              <p>REST-to-GraphQL migrations plus Admin, Storefront, and Customer Account API workflows.</p>
+            </div>
+          </li>
+          <li class="core-skill tone-mint">
+            <span class="core-rank">04</span>
+            <div>
+              <h3>MongoDB &amp; Firebase</h3>
+              <p>Persistent data modeling, Mongoose schemas, Firestore sync, and Cloud Functions.</p>
+            </div>
+          </li>
+          <li class="core-skill tone-coral">
+            <span class="core-rank">05</span>
+            <div>
+              <h3>Shopify &amp; Liquid</h3>
+              <p>Online Store 2.0 themes, reusable JSON templates, modular sections, and metafields.</p>
+            </div>
+          </li>
+          <li class="core-skill tone-cobalt">
+            <span class="core-rank">06</span>
+            <div>
+              <h3>Shopify Functions &amp; Checkout Extensibility</h3>
+              <p>Custom discount, shipping, and payment rules alongside Checkout UI Extensions.</p>
+            </div>
+          </li>
+          <li class="core-skill tone-gold core-skill-wide">
+            <span class="core-rank">07</span>
+            <div>
+              <h3>Webhooks &amp; Third-Party Integrations</h3>
+              <p>Event-driven sync pipelines connecting Shopify storefronts with Recharge, Klaviyo, Airtable, and external APIs.</p>
+            </div>
+          </li>
+        </ol>
 
-          <div class="stack-panel" data-stack-group="shopify">
-            <div class="stack-panel-head">
-              <h3>Shopify &amp; E-Commerce</h3>
-              <span>17</span>
-            </div>
-            <ul class="chip-row">
-              <li>Shopify</li><li>Liquid</li><li>Online Store 2.0</li><li>Theme Development</li><li>Shopify Functions</li><li>Checkout UI Extensions</li><li>Checkout Extensibility</li><li>Admin API (GraphQL)</li><li>Storefront API</li><li>Customer Account API</li><li>Custom Shopify Apps</li><li>Metafields</li><li>Webhooks</li><li>Shopify CLI</li><li>ThemeKit</li><li>Recharge</li><li>Klaviyo</li>
-            </ul>
-          </div>
+        <details class="supporting-stack" open>
+          <summary class="supporting-summary">
+            <span>Supporting Platform Ecosystem &amp; Engineering Tools (44 total technologies)</span>
+            <span class="supporting-pill"><span class="label-show">Show Full List</span><span class="label-hide">Hide Full List</span></span>
+          </summary>
 
-          <div class="stack-panel" data-stack-group="tools">
-            <div class="stack-panel-head">
-              <h3>Tools &amp; Engineering Practices</h3>
-              <span>12</span>
+          <div class="supporting-body">
+            <div class="filter-group" role="tablist" aria-label="Filter supporting stack categories">
+              <button class="stack-tab active" type="button" data-stack="all" role="tab" aria-selected="true">All Categories</button>
+              <button class="stack-tab" type="button" data-stack="backend" role="tab" aria-selected="false">Backend &amp; Data</button>
+              <button class="stack-tab" type="button" data-stack="shopify" role="tab" aria-selected="false">Shopify</button>
+              <button class="stack-tab" type="button" data-stack="tools" role="tab" aria-selected="false">Tools</button>
             </div>
-            <ul class="chip-row">
-              <li>Git</li><li>GitHub</li><li>Postman</li><li>Jira</li><li>Slack</li><li>Figma</li><li>VS Code</li><li>Agile (Scrum)</li><li>Code Reviews</li><li>Debugging</li><li>Core Web Vitals</li><li>Page Speed Optimization</li>
-            </ul>
+
+            <div class="stack-matrix">
+              <div class="stack-panel" data-stack-group="backend">
+                <div class="stack-panel-head">
+                  <h3>Languages, Backend &amp; Data</h3>
+                  <span>15</span>
+                </div>
+                <ul class="chip-row">
+                  <li>Node.js</li><li>Express.js</li><li>JavaScript (ES6+)</li><li>REST APIs</li><li>GraphQL</li><li>MongoDB</li><li>Mongoose</li><li>MySQL</li><li>Firebase</li><li>Firestore</li><li>Cloud Functions</li><li>Airtable</li><li>JSON</li><li>HTML5</li><li>CSS3</li>
+                </ul>
+              </div>
+
+              <div class="stack-panel" data-stack-group="shopify">
+                <div class="stack-panel-head">
+                  <h3>Shopify &amp; E-Commerce</h3>
+                  <span>17</span>
+                </div>
+                <ul class="chip-row">
+                  <li>Shopify</li><li>Liquid</li><li>Online Store 2.0</li><li>Theme Development</li><li>Shopify Functions</li><li>Checkout UI Extensions</li><li>Checkout Extensibility</li><li>Admin API (GraphQL)</li><li>Storefront API</li><li>Customer Account API</li><li>Custom Shopify Apps</li><li>Metafields</li><li>Webhooks</li><li>Shopify CLI</li><li>ThemeKit</li><li>Recharge</li><li>Klaviyo</li>
+                </ul>
+              </div>
+
+              <div class="stack-panel" data-stack-group="tools">
+                <div class="stack-panel-head">
+                  <h3>Tools &amp; Engineering Practices</h3>
+                  <span>12</span>
+                </div>
+                <ul class="chip-row">
+                  <li>Git</li><li>GitHub</li><li>Postman</li><li>Jira</li><li>Slack</li><li>Figma</li><li>VS Code</li><li>Agile (Scrum)</li><li>Code Reviews</li><li>Debugging</li><li>Core Web Vitals</li><li>Page Speed Optimization</li>
+                </ul>
+              </div>
+            </div>
           </div>
-        </div>
+        </details>
       </div>
     </section>
 
