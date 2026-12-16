@@ -215,30 +215,30 @@
   });
 
   // --------------------------------------------------------------------------
-  // Live API Runner (Workbench Tab 02)
+  // Interactive API Workflow Demo (Frontend Simulation — Tab 02)
   // --------------------------------------------------------------------------
   const runApiBtn = document.getElementById('run-api-btn');
   const apiOutput = document.getElementById('api-output');
   const apiPayloads = [
     {
-      status: 200,
-      latencyMs: 38,
+      mode: 'frontend-simulation',
+      sampleStatus: 200,
       service: 'nodejs-commerce-gateway',
       orderId: 'gid://shopify/Order/9042817',
       sync: { firebaseUid: 'usr_9821', airtableRecord: 'rec8Kp2mQz', idempotent: true },
       fulfilledAt: '2026-12-09T06:42:11Z',
     },
     {
-      status: 200,
-      latencyMs: 41,
+      mode: 'frontend-simulation',
+      sampleStatus: 200,
       service: 'shopify-storefront-graphql',
       cartToken: 'c1-7f4e90b2',
       inventoryLock: 'reserved',
       shippingEstimate: { carrier: 'Express Courier', days: 2 },
     },
     {
-      status: 202,
-      latencyMs: 29,
+      mode: 'frontend-simulation',
+      sampleStatus: 202,
       service: 'webhook-worker-queue',
       topic: 'orders/paid',
       hmacVerified: true,
@@ -253,14 +253,14 @@
     const apiPre = apiOutput.querySelector('pre');
 
     runApiBtn.addEventListener('click', () => {
-      if (apiStatusLabel) apiStatusLabel.textContent = 'RUNNING · POST /api/webhooks/orders';
-      if (apiPre) apiPre.textContent = '// Dispatching signed webhook payload...';
+      if (apiStatusLabel) apiStatusLabel.textContent = 'SIMULATING · Sample Webhook & GraphQL Flow';
+      if (apiPre) apiPre.textContent = '// Generating sample workflow payload (frontend simulation)...';
       runApiBtn.disabled = true;
       setTimeout(() => {
         const payload = apiPayloads[apiRunIndex % apiPayloads.length];
         apiRunIndex += 1;
         if (apiStatusLabel) {
-          apiStatusLabel.textContent = `RESPONSE · ${payload.status} OK · ${payload.latencyMs}ms`;
+          apiStatusLabel.textContent = `SIMULATED OUTPUT · ${payload.sampleStatus} OK (SAMPLE PAYLOAD)`;
         }
         if (apiPre) {
           apiPre.textContent = JSON.stringify(payload, null, 2);
