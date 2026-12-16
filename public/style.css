@@ -1221,6 +1221,217 @@ button {
   gap: 0.85rem;
 }
 
+/* System Architecture Blueprints (All Projects — Compact) */
+.arch-diagram {
+  margin-top: 1.25rem;
+  padding: 0.9rem 1rem;
+  background: #14171f;
+  color: #f5f2eb;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.arch-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+  padding-bottom: 0.6rem;
+  margin-bottom: 0.8rem;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.22);
+}
+
+.arch-title {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--gold);
+}
+
+.arch-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: #cbd5e1;
+}
+
+.arch-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.arch-legend i {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+}
+
+.dot-coral {
+  background: var(--coral);
+}
+
+.dot-gold {
+  background: var(--gold);
+}
+
+.dot-cobalt {
+  background: #60a5fa;
+}
+
+.dot-mint {
+  background: var(--mint);
+}
+
+.arch-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.12fr) auto minmax(0, 1.08fr);
+  gap: 0.65rem;
+  align-items: center;
+}
+
+.arch-col {
+  display: grid;
+  gap: 0.45rem;
+  min-width: 0;
+  align-content: start;
+}
+
+.arch-targets-2x2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.arch-targets-2x2 .arch-col-label {
+  grid-column: 1 / -1;
+}
+
+.arch-col-label {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #94a3b8;
+}
+
+.arch-node {
+  min-width: 0;
+  padding: 0.52rem 0.68rem;
+  background: #1c212c;
+  border: 1.5px solid #334155;
+  border-left-width: 4px;
+  border-radius: 6px;
+  display: grid;
+  gap: 0.18rem;
+}
+
+.arch-node.node-primary {
+  background: #1a243b;
+  border-color: #60a5fa;
+  border-left-width: 4px;
+}
+
+.node-coral {
+  border-left-color: var(--coral);
+}
+
+.node-gold {
+  border-left-color: var(--gold);
+}
+
+.node-cobalt {
+  border-left-color: #60a5fa;
+}
+
+.node-mint {
+  border-left-color: var(--mint);
+}
+
+.node-plain {
+  border-left-color: #cbd5e1;
+}
+
+.arch-node-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.3rem;
+}
+
+.arch-node-top strong {
+  font-family: var(--font-display);
+  font-size: 0.81rem;
+  color: #f8fafc;
+}
+
+.arch-node-top span {
+  font-family: var(--font-mono);
+  font-size: 0.59rem;
+  font-weight: 600;
+  padding: 0.08rem 0.36rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+  color: #e2e8f0;
+}
+
+.arch-node p {
+  margin: 0;
+  font-size: 0.7rem;
+  line-height: 1.32;
+  color: #cbd5e1;
+  overflow-wrap: anywhere;
+}
+
+.arch-node p code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  color: #93c5fd;
+  word-break: break-word;
+}
+
+.arch-link {
+  display: grid;
+  justify-items: center;
+  gap: 0.2rem;
+  color: var(--mint);
+  text-align: center;
+}
+
+.arch-proto {
+  font-family: var(--font-mono);
+  font-size: 0.59rem;
+  line-height: 1.25;
+  color: #a7f3d0;
+}
+
+.arch-arrow {
+  width: 28px;
+  height: 14px;
+}
+
+.arch-bi-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.61rem;
+  color: #93c5fd;
+}
+
+.arch-bi-arrow svg {
+  width: 12px;
+  height: 18px;
+}
+
 .spec-box > div {
   display: grid;
   gap: 0.16rem;
@@ -1827,6 +2038,19 @@ button {
     grid-template-columns: 1fr;
   }
 
+  .arch-flow {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+
+  .arch-link {
+    padding: 0.25rem 0;
+  }
+
+  .arch-arrow {
+    transform: rotate(90deg);
+  }
+
   .exp-row {
     grid-template-columns: 1fr;
   }
@@ -1933,6 +2157,10 @@ button {
 
   .stack-panel .chip-row li {
     border-right: 0;
+  }
+
+  .arch-targets-2x2 {
+    grid-template-columns: 1fr;
   }
 
   .footer-inner {
