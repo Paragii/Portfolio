@@ -993,6 +993,68 @@
   }
 
   // --------------------------------------------------------------------------
+  // Technical Diagram Popup Modal (All Projects)
+  // --------------------------------------------------------------------------
+  const diagramTriggers = Array.from(document.querySelectorAll('[data-diagram-trigger]'));
+  const diagramModal = document.getElementById('diagram-modal');
+  const diagramModalTitle = document.getElementById('diagram-modal-title');
+  const closeDiagramBtn = document.getElementById('close-diagram-modal');
+  const diagramFrame = document.getElementById('diagram-modal-frame');
+  const pageRegions = document.querySelectorAll('header, main, footer');
+
+  if (diagramTriggers.length > 0 && diagramModal && closeDiagramBtn && diagramFrame) {
+    let lastTriggerEl = null;
+
+    const setDiagramOpen = (open, triggerEl = null) => {
+      diagramModal.hidden = !open;
+      root.classList.toggle('modal-open', open);
+      document.body.classList.toggle('modal-open', open);
+      pageRegions.forEach((el) => {
+        el.inert = open;
+      });
+
+      if (open && triggerEl) {
+        lastTriggerEl = triggerEl;
+        const project = triggerEl.dataset.diagramProject || 'anya';
+        const title = triggerEl.dataset.diagramTitle || 'Technical Architecture Diagram';
+        if (diagramModalTitle) {
+          diagramModalTitle.textContent = title;
+        }
+        const theme = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        const nextSrc = `/technical-diagram.html?project=${encodeURIComponent(project)}&embed=1&theme=${theme}&v=32`;
+        if (diagramFrame.getAttribute('src') !== nextSrc) {
+          diagramFrame.setAttribute('src', nextSrc);
+        }
+        closeDiagramBtn.focus();
+      } else if (!open && lastTriggerEl) {
+        lastTriggerEl.focus();
+      }
+    };
+
+    diagramTriggers.forEach((link) => {
+      link.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        setDiagramOpen(true, link);
+      });
+    });
+
+    closeDiagramBtn.addEventListener('click', () => setDiagramOpen(false));
+
+    diagramModal.addEventListener('click', (e) => {
+      if (e.target === diagramModal) {
+        setDiagramOpen(false);
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !diagramModal.hidden) {
+        setDiagramOpen(false);
+      }
+    });
+  }
+
+  // --------------------------------------------------------------------------
   // Footer Year
   // --------------------------------------------------------------------------
   const yearEl = document.getElementById('year');
