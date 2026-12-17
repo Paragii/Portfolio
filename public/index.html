@@ -16,8 +16,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/style.css?v=26">
-  <script src="/script.js?v=26" defer></script>
+  <link rel="stylesheet" href="/style.css?v=32">
+  <script src="/script.js?v=32" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -309,110 +309,10 @@
                     <div><span>INTEGRATIONS</span><strong>Firebase · Airtable · Recharge · Klaviyo · SMTP</strong></div>
                   </div>
                   <a class="tactile-btn btn-ink" href="https://thisisanya.com" target="_blank" rel="noopener noreferrer">Visit Live Store ↗</a>
+                  <a class="dossier-text-link" href="/technical-diagram.html?project=anya" data-diagram-trigger data-diagram-project="anya" data-diagram-title="Anya — Shopify, Node 24 &amp; External Integrations">View Technical Diagram ↗</a>
                   <button class="dossier-next-btn" type="button" data-next-deck="stoga"><span>Next Project: Stoga Fitness</span><span class="next-arrow" aria-hidden="true">→</span></button>
                 </div>
               </div>
-
-              <section class="arch-diagram" aria-label="Anya technical architecture diagram">
-                <div class="arch-head">
-                  <span class="arch-title">SYSTEM ARCHITECTURE // ANYA COMMERCE &amp; NODE 24 SYNC</span>
-                  <div class="arch-legend" aria-hidden="true">
-                    <span><i class="dot-coral"></i>Storefront &amp; Portal</span>
-                    <span><i class="dot-cobalt"></i>Node 24 Cloud Functions v2</span>
-                    <span><i class="dot-mint"></i>Storage &amp; External APIs</span>
-                  </div>
-                </div>
-
-                <div class="arch-flow">
-                  <div class="arch-col">
-                    <div class="arch-col-label">01 · STOREFRONT &amp; PORTAL</div>
-                    <div class="arch-node node-coral">
-                      <div class="arch-node-top">
-                        <strong>Shopify Storefront</strong>
-                        <span>Liquid</span>
-                      </div>
-                      <p>Order creation, cart workflows &amp; customer checkout triggers</p>
-                    </div>
-                    <div class="arch-node node-gold">
-                      <div class="arch-node-top">
-                        <strong>Recharge Portal Widget</strong>
-                        <span>SDK 1.88.0</span>
-                      </div>
-                      <p><code>AnyaBoxWidget</code> · 18-month postpartum box builder &amp; Recharge API (2021-11)</p>
-                    </div>
-                  </div>
-
-                  <div class="arch-link" aria-hidden="true">
-                    <span class="arch-proto">HTTPS Webhooks<br>&amp; Scheduled Crons</span>
-                    <svg class="arch-arrow" viewBox="0 0 36 16" fill="none">
-                      <path d="M1 8h31m0 0-6-5.5M32 8l-6 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                  </div>
-
-                  <div class="arch-col arch-hub">
-                    <div class="arch-col-label">02 · SERVERLESS NODE.JS HUB</div>
-                    <div class="arch-node node-cobalt node-primary">
-                      <div class="arch-node-top">
-                        <strong>Cloud Functions v2</strong>
-                        <span>Node 24 · 28 active</span>
-                      </div>
-                      <p>Upgraded from v1 (52 → 28 exports). Handles HMAC webhooks, task queues &amp; ready-to-ship crons</p>
-                    </div>
-                    <div class="arch-bi-arrow" aria-hidden="true">
-                      <svg viewBox="0 0 16 24" fill="none">
-                        <path d="M8 2v20M4 6l4-4 4 4M4 18l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                      </svg>
-                      <span>Admin API Calls</span>
-                    </div>
-                    <div class="arch-node node-coral">
-                      <div class="arch-node-top">
-                        <strong>Shopify Admin GraphQL</strong>
-                        <span>2026-10 + REST Cron</span>
-                      </div>
-                      <p><code>orderEditBegin</code> / <code>AddVariant</code> / <code>Commit</code>, <code>inventoryAdjustQuantities</code>, <code>fulfillmentCreateV2</code> &amp; <code>orders.json</code></p>
-                    </div>
-                  </div>
-
-                  <div class="arch-link" aria-hidden="true">
-                    <span class="arch-proto">REST APIs &amp;<br>Admin SDK Sync</span>
-                    <svg class="arch-arrow" viewBox="0 0 36 16" fill="none">
-                      <path d="M1 8h31m0 0-6-5.5M32 8l-6 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                  </div>
-
-                  <div class="arch-col arch-targets arch-targets-2x2">
-                    <div class="arch-col-label">03 · DATA &amp; INTEGRATIONS</div>
-                    <div class="arch-node node-mint">
-                      <div class="arch-node-top">
-                        <strong>Firebase Firestore</strong>
-                        <span>Admin v13</span>
-                      </div>
-                      <p>Order state, queue checkpoints &amp; 18-month box schedules</p>
-                    </div>
-                    <div class="arch-node node-mint">
-                      <div class="arch-node-top">
-                        <strong>Airtable API</strong>
-                        <span>REST Sync</span>
-                      </div>
-                      <p>Operations &amp; fulfillment tracking records</p>
-                    </div>
-                    <div class="arch-node node-gold">
-                      <div class="arch-node-top">
-                        <strong>Klaviyo REST API</strong>
-                        <span>2026-10-15</span>
-                      </div>
-                      <p>Customer lifecycle &amp; subscription notifications</p>
-                    </div>
-                    <div class="arch-node node-plain">
-                      <div class="arch-node-top">
-                        <strong>Nodemailer SMTP</strong>
-                        <span>SendGrid → SMTP</span>
-                      </div>
-                      <p>Direct transactional order &amp; alert emails</p>
-                    </div>
-                  </div>
-                </div>
-              </section>
             </article>
 
             <article class="dossier tone-cobalt" data-project-id="stoga" data-category="E-commerce engineering">
@@ -423,108 +323,28 @@
                     <span class="tag-outline">ONLINE STORE 2.0</span>
                   </div>
                   <h3>Stoga Fitness — D2C Storefront</h3>
-                  <p>Customized Shopify themes using Online Store 2.0 architecture (JSON templates, modular sections, blocks, and metafields) to match final design-team UI. Configured collections, navigation, and launch apps while improving page speed and Core Web Vitals.</p>
+                  <p>Customized Shopify themes using Online Store 2.0 architecture (JSON templates, modular sections, blocks, metafields, and metaobjects) to match final design-team UI. Configured collections, navigation, and launch apps while improving page speed and Core Web Vitals.</p>
                   <ul class="dossier-bullets">
-                    <li>Built reusable JSON templates, sections, blocks, and metafields in Liquid and JavaScript matching final Figma UI.</li>
+                    <li>Built reusable JSON templates, sections, blocks, metafields, and metaobjects in Liquid and JavaScript matching final Figma UI.</li>
                     <li>Configured collections, navigation, store settings, and launch-ready Shopify app integrations.</li>
                     <li>Improved page speed and Core Web Vitals via image optimization, lazy loading, and unused app script removal.</li>
                     <li>Executed cross-device QA to resolve responsive layout, functional, and load-time issues before release.</li>
                   </ul>
                   <ul class="chip-row">
-                    <li>Shopify</li><li>Liquid</li><li>Online Store 2.0</li><li>JavaScript</li><li>Metafields</li><li>Core Web Vitals</li>
+                    <li>Shopify</li><li>Liquid</li><li>Online Store 2.0</li><li>JavaScript</li><li>Metafields</li><li>Metaobjects</li><li>Core Web Vitals</li>
                   </ul>
                 </div>
                 <div class="dossier-side">
                   <div class="spec-box">
-                    <div><span>ARCHITECTURE</span><strong>Online Store 2.0 (JSON + Liquid)</strong></div>
+                    <div><span>ARCHITECTURE</span><strong>Online Store 2.0 (JSON · Metafields · Metaobjects)</strong></div>
                     <div><span>PERFORMANCE</span><strong>Core Web Vitals Optimization</strong></div>
                     <div><span>QA</span><strong>Cross-device Launch Readiness</strong></div>
                   </div>
                   <a class="tactile-btn btn-ink" href="https://stoga.fit/?preview_theme_id=159610994906&amp;pb=0" target="_blank" rel="noopener noreferrer">Visit Live Store ↗</a>
+                  <a class="dossier-text-link" href="/technical-diagram.html?project=stoga" data-diagram-trigger data-diagram-project="stoga" data-diagram-title="Stoga Fitness — Online Store 2.0 &amp; Core Web Vitals">View Technical Diagram ↗</a>
                   <button class="dossier-next-btn" type="button" data-next-deck="le-tien"><span>Next Project: Le-Tien</span><span class="next-arrow" aria-hidden="true">→</span></button>
                 </div>
               </div>
-
-              <section class="arch-diagram" aria-label="Stoga Fitness Online Store 2.0 architecture diagram">
-                <div class="arch-head">
-                  <span class="arch-title">SYSTEM ARCHITECTURE // STOGA FITNESS OS 2.0</span>
-                  <div class="arch-legend" aria-hidden="true">
-                    <span><i class="dot-gold"></i>Design &amp; Data</span>
-                    <span><i class="dot-cobalt"></i>Theme Architecture</span>
-                    <span><i class="dot-mint"></i>Optimized Delivery</span>
-                  </div>
-                </div>
-
-                <div class="arch-flow">
-                  <div class="arch-col">
-                    <div class="arch-col-label">01 · DESIGN &amp; SCHEMA</div>
-                    <div class="arch-node node-gold">
-                      <div class="arch-node-top">
-                        <strong>Figma Design UI</strong>
-                        <span>Specs</span>
-                      </div>
-                      <p>Final brand typography, responsive layouts &amp; storefront components</p>
-                    </div>
-                    <div class="arch-node node-plain">
-                      <div class="arch-node-top">
-                        <strong>Shopify Admin Data</strong>
-                        <span>Metafields</span>
-                      </div>
-                      <p>Structured collections, navigation &amp; product metadata</p>
-                    </div>
-                  </div>
-
-                  <div class="arch-link" aria-hidden="true">
-                    <span class="arch-proto">Templates &amp;<br>Sections</span>
-                    <svg class="arch-arrow" viewBox="0 0 36 16" fill="none">
-                      <path d="M1 8h31m0 0-6-5.5M32 8l-6 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                  </div>
-
-                  <div class="arch-col arch-hub">
-                    <div class="arch-col-label">02 · ONLINE STORE 2.0 ENGINE</div>
-                    <div class="arch-node node-cobalt node-primary">
-                      <div class="arch-node-top">
-                        <strong>JSON Templates &amp; Liquid</strong>
-                        <span>OS 2.0</span>
-                      </div>
-                      <p>Reusable sections, blocks &amp; modular JavaScript matching design specs</p>
-                    </div>
-                    <div class="arch-node node-coral">
-                      <div class="arch-node-top">
-                        <strong>Speed Optimization Layer</strong>
-                        <span>Assets</span>
-                      </div>
-                      <p>Lazy-loaded images &amp; stripped unused third-party app scripts</p>
-                    </div>
-                  </div>
-
-                  <div class="arch-link" aria-hidden="true">
-                    <span class="arch-proto">Cross-Device<br>QA Release</span>
-                    <svg class="arch-arrow" viewBox="0 0 36 16" fill="none">
-                      <path d="M1 8h31m0 0-6-5.5M32 8l-6 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                  </div>
-
-                  <div class="arch-col arch-targets">
-                    <div class="arch-col-label">03 · PRODUCTION STOREFRONT</div>
-                    <div class="arch-node node-mint">
-                      <div class="arch-node-top">
-                        <strong>D2C Storefront UI</strong>
-                        <span>Live</span>
-                      </div>
-                      <p>Launch-ready app integrations &amp; verified responsive views</p>
-                    </div>
-                    <div class="arch-node node-mint">
-                      <div class="arch-node-top">
-                        <strong>Core Web Vitals</strong>
-                        <span>Performance</span>
-                      </div>
-                      <p>Faster initial page render &amp; clean mobile interaction</p>
-                    </div>
-                  </div>
-                </div>
-              </section>
             </article>
 
             <article class="dossier tone-gold" data-project-id="le-tien" data-category="Custom development">
@@ -539,7 +359,7 @@
                   <ul class="dossier-bullets">
                     <li>Designed and implemented a responsive multi-step questionnaire capturing customer style and material preferences.</li>
                     <li>Translated user selections into a structured enquiry payload integrated cleanly with the storefront.</li>
-                    <li>Engineered with semantic HTML5, CSS3, and modular vanilla JavaScript.</li>
+                    <li>Engineered with semantic HTML5, CSS3, and modular JavaScript.</li>
                   </ul>
                   <ul class="chip-row">
                     <li>JavaScript</li><li>Shopify</li><li>HTML5</li><li>CSS3</li>
@@ -550,69 +370,10 @@
                     <div><span>PATTERN</span><strong>Multi-step Guided Flow</strong></div>
                     <div><span>PLATFORM</span><strong>Shopify Storefront</strong></div>
                   </div>
+                  <a class="dossier-text-link" href="/technical-diagram.html?project=le-tien" data-diagram-trigger data-diagram-project="le-tien" data-diagram-title="Le-Tien — Multi-Step Guided Questionnaire Flow">View Technical Diagram ↗</a>
                   <button class="dossier-next-btn" type="button" data-next-deck="task-manager"><span>Next Project: Task Manager API</span><span class="next-arrow" aria-hidden="true">→</span></button>
                 </div>
               </div>
-
-              <section class="arch-diagram" aria-label="Le-Tien guided questionnaire flow diagram">
-                <div class="arch-head">
-                  <span class="arch-title">SYSTEM ARCHITECTURE // LE-TIEN GUIDED FLOW</span>
-                  <div class="arch-legend" aria-hidden="true">
-                    <span><i class="dot-coral"></i>Storefront Entry</span>
-                    <span><i class="dot-gold"></i>Multi-Step JS</span>
-                    <span><i class="dot-mint"></i>Enquiry Output</span>
-                  </div>
-                </div>
-
-                <div class="arch-flow">
-                  <div class="arch-col">
-                    <div class="arch-col-label">01 · STOREFRONT ENTRY</div>
-                    <div class="arch-node node-coral">
-                      <div class="arch-node-top">
-                        <strong>Shopify Storefront</strong>
-                        <span>Liquid</span>
-                      </div>
-                      <p>Responsive jewellery shopper entry into custom questionnaire</p>
-                    </div>
-                  </div>
-
-                  <div class="arch-link" aria-hidden="true">
-                    <span class="arch-proto">Step Inputs</span>
-                    <svg class="arch-arrow" viewBox="0 0 36 16" fill="none">
-                      <path d="M1 8h31m0 0-6-5.5M32 8l-6 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                  </div>
-
-                  <div class="arch-col arch-hub">
-                    <div class="arch-col-label">02 · CLIENT FLOW ENGINE</div>
-                    <div class="arch-node node-gold node-primary">
-                      <div class="arch-node-top">
-                        <strong>Guided Questionnaire</strong>
-                        <span>HTML5 · CSS3 · JS</span>
-                      </div>
-                      <p>Modular vanilla JavaScript state managing multi-step style &amp; material choices</p>
-                    </div>
-                  </div>
-
-                  <div class="arch-link" aria-hidden="true">
-                    <span class="arch-proto">Mapped<br>Payload</span>
-                    <svg class="arch-arrow" viewBox="0 0 36 16" fill="none">
-                      <path d="M1 8h31m0 0-6-5.5M32 8l-6 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                  </div>
-
-                  <div class="arch-col arch-targets">
-                    <div class="arch-col-label">03 · ENQUIRY INTEGRATION</div>
-                    <div class="arch-node node-mint">
-                      <div class="arch-node-top">
-                        <strong>Structured Enquiry</strong>
-                        <span>Storefront</span>
-                      </div>
-                      <p>Translates selections into tailored customer enquiry summary</p>
-                    </div>
-                  </div>
-                </div>
-              </section>
             </article>
 
             <article class="dossier tone-mint" data-project-id="task-manager" data-category="Backend engineering">
@@ -638,76 +399,10 @@
                     <div><span>RUNTIME</span><strong>Node.js + Express.js</strong></div>
                     <div><span>DATA &amp; AUTH</span><strong>MongoDB · Mongoose · bcrypt</strong></div>
                   </div>
+                  <a class="dossier-text-link" href="/technical-diagram.html?project=task-manager" data-diagram-trigger data-diagram-project="task-manager" data-diagram-title="Task Manager API — Express, bcrypt &amp; MongoDB REST API">View Technical Diagram ↗</a>
                   <button class="dossier-next-btn" type="button" data-next-deck="anya"><span>Back to First Project: Anya</span><span class="next-arrow" aria-hidden="true">↺</span></button>
                 </div>
               </div>
-
-              <section class="arch-diagram" aria-label="Task Manager REST API architecture diagram">
-                <div class="arch-head">
-                  <span class="arch-title">SYSTEM ARCHITECTURE // TASK MANAGER REST API</span>
-                  <div class="arch-legend" aria-hidden="true">
-                    <span><i class="dot-gold"></i>HTTP Requests</span>
-                    <span><i class="dot-cobalt"></i>Express + Auth</span>
-                    <span><i class="dot-mint"></i>MongoDB Storage</span>
-                  </div>
-                </div>
-
-                <div class="arch-flow">
-                  <div class="arch-col">
-                    <div class="arch-col-label">01 · API CLIENTS</div>
-                    <div class="arch-node node-gold">
-                      <div class="arch-node-top">
-                        <strong>REST Clients</strong>
-                        <span>HTTP / JSON</span>
-                      </div>
-                      <p>User registration, login &amp; task CRUD payloads</p>
-                    </div>
-                  </div>
-
-                  <div class="arch-link" aria-hidden="true">
-                    <span class="arch-proto">JSON<br>Endpoints</span>
-                    <svg class="arch-arrow" viewBox="0 0 36 16" fill="none">
-                      <path d="M1 8h31m0 0-6-5.5M32 8l-6 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                  </div>
-
-                  <div class="arch-col arch-hub">
-                    <div class="arch-col-label">02 · EXPRESS SERVER &amp; AUTH</div>
-                    <div class="arch-node node-cobalt node-primary">
-                      <div class="arch-node-top">
-                        <strong>Node.js + Express.js</strong>
-                        <span>REST API</span>
-                      </div>
-                      <p>Route controllers, validation &amp; structured error responses</p>
-                    </div>
-                    <div class="arch-node node-coral">
-                      <div class="arch-node-top">
-                        <strong>Password Security</strong>
-                        <span>bcrypt</span>
-                      </div>
-                      <p>Salted password hashing &amp; user credential checks</p>
-                    </div>
-                  </div>
-
-                  <div class="arch-link" aria-hidden="true">
-                    <span class="arch-proto">Mongoose<br>ODM</span>
-                    <svg class="arch-arrow" viewBox="0 0 36 16" fill="none">
-                      <path d="M1 8h31m0 0-6-5.5M32 8l-6 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                  </div>
-
-                  <div class="arch-col arch-targets">
-                    <div class="arch-col-label">03 · DATABASE LAYER</div>
-                    <div class="arch-node node-mint">
-                      <div class="arch-node-top">
-                        <strong>MongoDB</strong>
-                        <span>Mongoose</span>
-                      </div>
-                      <p>Persistent user accounts &amp; task document schemas</p>
-                    </div>
-                  </div>
-                </div>
-              </section>
             </article>
           </div>
         </div>
@@ -870,7 +565,7 @@
 
         <details class="supporting-stack" open>
           <summary class="supporting-summary">
-            <span>Supporting Platform Ecosystem &amp; Engineering Tools (44 total technologies)</span>
+            <span>Supporting Platform Ecosystem &amp; Engineering Tools (45 total technologies)</span>
             <span class="supporting-pill"><span class="label-show">Show Full List</span><span class="label-hide">Hide Full List</span></span>
           </summary>
 
@@ -896,10 +591,10 @@
               <div class="stack-panel" data-stack-group="shopify">
                 <div class="stack-panel-head">
                   <h3>Shopify &amp; E-Commerce</h3>
-                  <span>17</span>
+                  <span>18</span>
                 </div>
                 <ul class="chip-row">
-                  <li>Shopify</li><li>Liquid</li><li>Online Store 2.0</li><li>Theme Development</li><li>Shopify Functions</li><li>Checkout UI Extensions</li><li>Checkout Extensibility</li><li>Admin API (GraphQL)</li><li>Storefront API</li><li>Customer Account API</li><li>Custom Shopify Apps</li><li>Metafields</li><li>Webhooks</li><li>Shopify CLI</li><li>ThemeKit</li><li>Recharge</li><li>Klaviyo</li>
+                  <li>Shopify</li><li>Liquid</li><li>Online Store 2.0</li><li>Theme Development</li><li>Shopify Functions</li><li>Checkout UI Extensions</li><li>Checkout Extensibility</li><li>Admin API (GraphQL)</li><li>Storefront API</li><li>Customer Account API</li><li>Custom Shopify Apps</li><li>Metafields</li><li>Metaobjects</li><li>Webhooks</li><li>Shopify CLI</li><li>ThemeKit</li><li>Recharge</li><li>Klaviyo</li>
                 </ul>
               </div>
 
@@ -962,5 +657,20 @@
       <span>© <span id="year"></span> Paragi Lad · Indore, India</span>
     </div>
   </footer>
+
+  <div class="diagram-modal" id="diagram-modal" role="dialog" aria-modal="true" aria-labelledby="diagram-modal-title" hidden>
+    <div class="diagram-modal-card">
+      <div class="diagram-modal-head">
+        <div>
+          <span class="diagram-modal-eyebrow">SYSTEM ARCHITECTURE</span>
+          <h3 id="diagram-modal-title">Anya — Shopify, Node 24 &amp; External Integrations</h3>
+        </div>
+        <button class="mini-btn modal-close-x" type="button" id="close-diagram-modal" aria-label="Close technical diagram">✕</button>
+      </div>
+      <div class="diagram-modal-body">
+        <iframe id="diagram-modal-frame" title="Interactive Anya technical architecture diagram" loading="lazy" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
 </body>
 </html>

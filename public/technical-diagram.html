@@ -1,0 +1,927 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Technical Architecture Diagram | Paragi Lad</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f3ff;
+      --surface: #ffffff;
+      --ink: #141414;
+      --muted: #52525b;
+      --border: #d4d4d8;
+      --border-strong: #141414;
+      --accent: #ff5a36;
+      --dot: rgba(20, 20, 20, 0.08);
+    }
+
+    [data-theme="dark"] {
+      --bg: #101216;
+      --surface: #1b1f27;
+      --ink: #f5f2eb;
+      --muted: #a1a1aa;
+      --border: #334155;
+      --border-strong: #f5f2eb;
+      --accent: #ff6b4a;
+      --dot: rgba(255, 255, 255, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      height: 100%;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      overflow: hidden;
+    }
+
+    .topbar {
+      height: 58px;
+      padding: 0 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background: var(--surface);
+      border-bottom: 1.5px solid var(--border);
+      position: relative;
+      z-index: 20;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      min-width: 0;
+    }
+
+    .back-link {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      white-space: nowrap;
+    }
+
+    .repo-title {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .repo-title span {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .tool-btn {
+      height: 34px;
+      padding: 0 0.72rem;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--ink);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .tool-btn:hover {
+      border-color: var(--border-strong);
+    }
+
+    .viewport {
+      position: relative;
+      width: 100%;
+      height: calc(100vh - 58px);
+      height: calc(100dvh - 58px);
+      background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+      background-size: 22px 22px;
+      overflow: hidden;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    html.is-embed .topbar {
+      display: none;
+    }
+
+    html.is-embed .viewport {
+      height: 100vh;
+      height: 100dvh;
+    }
+
+    .viewport.dragging {
+      cursor: grabbing;
+    }
+
+    .zoom-controls {
+      position: absolute;
+      top: 0.9rem;
+      right: 1rem;
+      z-index: 15;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.3rem;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .zoom-btn {
+      min-width: 30px;
+      height: 28px;
+      padding: 0 0.45rem;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--ink);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .zoom-btn:hover {
+      background: rgba(128, 128, 128, 0.14);
+    }
+
+    .zoom-readout {
+      min-width: 48px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .zoom-fullscreen {
+      padding: 0 0.65rem;
+      background: var(--accent);
+      color: #141414;
+      font-weight: 700;
+    }
+
+    .zoom-fullscreen:hover {
+      background: #ff7152;
+    }
+
+    .stage {
+      transform-origin: 0 0;
+      position: absolute;
+      top: 0;
+      left: 0;
+      will-change: transform;
+    }
+
+    svg#diagram-svg {
+      display: block;
+      width: 1180px;
+      height: 700px;
+      overflow: visible;
+    }
+
+    .node-card {
+      cursor: pointer;
+      transition: filter 0.15s ease;
+    }
+
+    .node-card:hover {
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.14));
+    }
+
+    .node-card.selected rect {
+      stroke: #ff5a36 !important;
+      stroke-width: 3.2px !important;
+      filter: drop-shadow(0 8px 16px rgba(255, 90, 54, 0.3));
+    }
+
+    .info-drawer,
+    .node-detail-card {
+      position: absolute;
+      top: 0.9rem;
+      left: 1rem;
+      z-index: 16;
+      max-width: 360px;
+      padding: 0.95rem 1.05rem;
+      background: var(--surface);
+      border: 2px solid var(--border-strong);
+      border-radius: 10px;
+      box-shadow: 4px 4px 0 var(--border-strong);
+      font-size: 0.82rem;
+      line-height: 1.5;
+      animation: pop-in 0.18s ease-out;
+    }
+
+    @keyframes pop-in {
+      from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .info-drawer[hidden],
+    .node-detail-card[hidden] {
+      display: none;
+    }
+
+    .node-detail-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .node-detail-badge {
+      display: inline-block;
+      padding: 0.16rem 0.5rem;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #141414;
+      border: 1.5px solid var(--border-strong);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .node-detail-close {
+      width: 24px;
+      height: 24px;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      background: transparent;
+      color: var(--ink);
+      font-size: 0.8rem;
+      cursor: pointer;
+      display: inline-grid;
+      place-items: center;
+    }
+
+    .node-detail-card h2,
+    .info-drawer h2 {
+      margin: 0 0 0.35rem;
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: 1rem;
+    }
+
+    .node-detail-card p,
+    .info-drawer p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .inspector-bar {
+      position: absolute;
+      left: 50%;
+      bottom: 0.85rem;
+      transform: translateX(-50%);
+      z-index: 15;
+      width: fit-content;
+      max-width: calc(100% - 1.5rem);
+      padding: 0.45rem 0.85rem;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .repo-title span { display: none; }
+      .zoom-controls { top: 0.6rem; right: 0.6rem; }
+      .info-drawer,
+      .node-detail-card { left: 0.6rem; right: 0.6rem; max-width: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="back-link" href="/#work">← Back to Portfolio</a>
+      <div class="repo-title" id="repo-title"><span>paragi /</span> system-architecture</div>
+    </div>
+    <div class="topbar-actions">
+      <button class="tool-btn" type="button" id="info-btn" aria-expanded="false">Info</button>
+      <button class="tool-btn" type="button" id="theme-btn" aria-label="Toggle theme">☾</button>
+    </div>
+  </header>
+
+  <main class="viewport" id="viewport">
+    <div class="info-drawer" id="info-drawer" hidden>
+      <h2 id="info-title">Technical Architecture</h2>
+      <p id="info-desc"></p>
+    </div>
+
+    <div class="node-detail-card" id="node-detail-card" hidden>
+      <div class="node-detail-head">
+        <span class="node-detail-badge">COMPONENT DETAILS</span>
+        <button class="node-detail-close" type="button" id="node-detail-close" aria-label="Dismiss component details">✕</button>
+      </div>
+      <h2 id="inspector-title"></h2>
+      <p id="inspector-desc"></p>
+    </div>
+
+    <div class="zoom-controls" aria-label="Diagram zoom controls">
+      <button class="zoom-btn" type="button" id="zoom-out" title="Zoom out">−</button>
+      <button class="zoom-btn zoom-readout" type="button" id="zoom-fit" title="Reset zoom &amp; fit diagram">100%</button>
+      <button class="zoom-btn" type="button" id="zoom-in" title="Zoom in">+</button>
+      <button class="zoom-btn zoom-fullscreen" type="button" id="fullscreen-btn" title="Toggle full screen">Full Screen</button>
+    </div>
+
+    <div class="stage" id="stage">
+      <svg id="diagram-svg" viewBox="0 0 1180 700" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive project technical diagram"></svg>
+    </div>
+
+    <div class="inspector-bar" id="inspector-bar">
+      Click any component block to view details · Drag to pan · Scroll to zoom
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const DEFS = `
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#64748b"/>
+          </marker>
+          <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2563eb"/>
+          </marker>
+          <filter id="card-shadow" x="-6%" y="-6%" width="114%" height="118%">
+            <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.1"/>
+          </filter>
+        </defs>
+      `;
+
+      const DIAGRAMS = {
+        anya: {
+          slug: 'anya-commerce-architecture',
+          pageTitle: 'Anya — Technical Diagram',
+          infoTitle: 'Anya System Architecture',
+          infoDesc: 'End-to-end flow connecting the Shopify Liquid storefront and Recharge 18-month subscription portal with 28 Node 24 Cloud Functions v2, Shopify Admin GraphQL (2026-10), Firestore, Airtable, Klaviyo, and Nodemailer SMTP.',
+          width: 1180,
+          height: 700,
+          svg: `
+            ${DEFS}
+            <rect x="40" y="130" width="280" height="390" rx="14" fill="#fff4ed" fill-opacity="0.92" stroke="#fdba74" stroke-width="1.5"/>
+            <text x="58" y="158" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#9a3412">STOREFRONT &amp; PORTAL</text>
+
+            <rect x="395" y="70" width="380" height="450" rx="14" fill="#ecfdf5" fill-opacity="0.92" stroke="#6ee7b7" stroke-width="1.5"/>
+            <text x="415" y="98" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#065f46">NODE 24 CLOUD FUNCTIONS V2 HUB (28 ACTIVE)</text>
+
+            <rect x="395" y="555" width="380" height="115" rx="14" fill="#eff6ff" fill-opacity="0.92" stroke="#93c5fd" stroke-width="1.5"/>
+            <text x="415" y="582" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#1e40af">SHOPIFY ADMIN API LAYER</text>
+
+            <rect x="850" y="70" width="290" height="600" rx="14" fill="#fefce8" fill-opacity="0.92" stroke="#fde047" stroke-width="1.5"/>
+            <text x="870" y="98" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#854d0e">DATA &amp; EXTERNAL INTEGRATIONS</text>
+
+            <circle cx="180" cy="58" r="28" fill="#e0e7ff" stroke="#6366f1" stroke-width="1.8" filter="url(#card-shadow)"/>
+            <text x="180" y="62" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#1e1b4b">Customer</text>
+
+            <path d="M 164 82 L 164 185" stroke="#64748b" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+            <rect x="103" y="101" width="122" height="17" rx="4" fill="#ffffff" fill-opacity="0.9"/>
+            <text x="164" y="113" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#475569">browses &amp; checks out</text>
+
+            <path d="M 180 264 L 180 358" stroke="#64748b" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+            <rect x="108" y="302" width="144" height="17" rx="4" fill="#fff4ed"/>
+            <text x="180" y="314" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#9a3412">opens customer portal</text>
+
+            <path d="M 294 224 L 424 172" stroke="#64748b" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+            <rect x="302" y="178" width="112" height="17" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+            <text x="358" y="190" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#475569">HTTPS webhooks</text>
+
+            <path d="M 294 405 L 424 316" stroke="#64748b" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+            <rect x="297" y="346" width="128" height="17" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+            <text x="361" y="358" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#475569">18-mo box selections</text>
+
+            <path d="M 585 208 L 585 266" stroke="#64748b" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+            <text x="646" y="241" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#065f46">HMAC verified</text>
+
+            <path d="M 585 398 L 585 348" stroke="#64748b" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+
+            <path d="M 585 478 L 585 594" stroke="#2563eb" stroke-width="1.8" fill="none" marker-start="url(#arrow-accent)" marker-end="url(#arrow-accent)"/>
+            <rect x="494" y="527" width="182" height="18" rx="4" fill="#ffffff" fill-opacity="0.95"/>
+            <text x="585" y="539" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#1d4ed8">GraphQL 2026-10 &amp; REST Orders</text>
+
+            <path d="M 744 170 L 876 170" stroke="#64748b" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+            <rect x="759" y="150" width="102" height="16" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+            <text x="810" y="161" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#475569">Admin SDK v13</text>
+
+            <path d="M 744 300 L 876 300" stroke="#64748b" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+            <rect x="768" y="280" width="84" height="16" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+            <text x="810" y="291" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#475569">REST sync</text>
+
+            <path d="M 744 328 L 876 436" stroke="#64748b" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+            <rect x="755" y="370" width="114" height="16" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+            <text x="812" y="381" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#475569">REST 2026-10-15</text>
+
+            <path d="M 744 438 L 876 576" stroke="#64748b" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+            <rect x="760" y="498" width="104" height="16" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+            <text x="812" y="509" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#475569">SMTP alerts</text>
+
+            <g class="node-card" data-title="Shopify Storefront (Liquid)" data-desc="Serves the D2C postpartum storefront, product pages, cart workflows, and checkout triggers.">
+              <rect x="66" y="186" width="228" height="78" rx="10" fill="#ffffff" stroke="#fb923c" stroke-width="1.8" filter="url(#card-shadow)"/>
+              <text x="180" y="216" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="14" font-weight="700" fill="#141414">Shopify Storefront</text>
+              <text x="180" y="236" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#64748b">Liquid · Cart &amp; Checkout</text>
+            </g>
+
+            <g class="node-card" data-title="Recharge Customer Portal" data-desc="Powers the 18-month postpartum subscription box builder using Recharge Storefront SDK 1.88.0 and Recharge API 2021-11.">
+              <rect x="66" y="362" width="228" height="88" rx="10" fill="#ffffff" stroke="#fb923c" stroke-width="1.8" filter="url(#card-shadow)"/>
+              <text x="180" y="392" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="14" font-weight="700" fill="#141414">Recharge Portal Widget</text>
+              <text x="180" y="412" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#64748b">Storefront SDK 1.88.0</text>
+              <text x="180" y="430" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#9a3412">18-month box engine</text>
+            </g>
+
+            <g class="node-card" data-title="Cloud Functions v2 — Webhooks" data-desc="Upgraded from 1st Gen to 2nd Gen Cloud Functions on Node 24. Validates HMAC signatures and processes Shopify and Recharge webhook events.">
+              <rect x="426" y="130" width="318" height="78" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="1.8" filter="url(#card-shadow)"/>
+              <text x="585" y="160" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="14" font-weight="700" fill="#141414">Webhook Endpoints</text>
+              <text x="585" y="180" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#64748b">Node 24 · Cloud Functions v2</text>
+            </g>
+
+            <g class="node-card" data-title="Subscription &amp; Queue Workers (28 Active)" data-desc="Streamlined backend services from 52 legacy endpoints down to 28 active serverless functions managing asynchronous order syncs, box logic, and retries.">
+              <rect x="426" y="268" width="318" height="80" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="1.8" filter="url(#card-shadow)"/>
+              <text x="585" y="298" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="14" font-weight="700" fill="#141414">Queue &amp; Box Workers</text>
+              <text x="585" y="318" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#64748b">52 → 28 streamlined exports</text>
+            </g>
+
+            <g class="node-card" data-title="Scheduled Order Sync Crons" data-desc="Runs scheduled background jobs to poll ready-to-ship orders via Shopify REST API and synchronize fulfillment state across Firestore and Airtable.">
+              <rect x="426" y="398" width="318" height="78" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="1.8" filter="url(#card-shadow)"/>
+              <text x="585" y="428" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="14" font-weight="700" fill="#141414">Scheduled Sync Crons</text>
+              <text x="585" y="448" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#64748b">Ready-to-Ship Order Polling</text>
+            </g>
+
+            <g class="node-card" data-title="Shopify Admin GraphQL (2026-10)" data-desc="Executes orderEditBegin, orderEditAddVariant, orderEditCommit, inventoryAdjustQuantities, and fulfillmentCreateV2.">
+              <rect x="426" y="596" width="318" height="62" rx="10" fill="#ffffff" stroke="#3b82f6" stroke-width="1.8" filter="url(#card-shadow)"/>
+              <text x="585" y="622" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="14" font-weight="700" fill="#141414">Shopify Admin GraphQL (2026-10)</text>
+              <text x="585" y="641" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#1d4ed8">orderEdit · inventoryAdjust · fulfillmentCreateV2</text>
+            </g>
+
+            <g class="node-card" data-title="Firebase Firestore (Admin v13)" data-desc="Stores persisted order sync records, queue checkpoints, and 18-month subscription schedules.">
+              <rect x="878" y="130" width="234" height="78" rx="10" fill="#ffffff" stroke="#eab308" stroke-width="1.8" filter="url(#card-shadow)"/>
+              <text x="995" y="160" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="14" font-weight="700" fill="#141414">Firebase Firestore</text>
+              <text x="995" y="180" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#64748b">firebase-admin v13</text>
+            </g>
+
+            <g class="node-card" data-title="Airtable API" data-desc="Synchronizes order tracking and operations records for internal team workflows.">
+              <rect x="878" y="262" width="234" height="78" rx="10" fill="#ffffff" stroke="#eab308" stroke-width="1.8" filter="url(#card-shadow)"/>
+              <text x="995" y="292" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="14" font-weight="700" fill="#141414">Airtable API</text>
+              <text x="995" y="312" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#64748b">Ops &amp; Fulfillment Sync</text>
+            </g>
+
+            <g class="node-card" data-title="Klaviyo REST API (2026-10-15)" data-desc="Receives customer profile updates and lifecycle events triggered by subscription and order state changes.">
+              <rect x="878" y="400" width="234" height="78" rx="10" fill="#ffffff" stroke="#eab308" stroke-width="1.8" filter="url(#card-shadow)"/>
+              <text x="995" y="430" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="14" font-weight="700" fill="#141414">Klaviyo REST API</text>
+              <text x="995" y="450" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#64748b">Version 2026-10-15</text>
+            </g>
+
+            <g class="node-card" data-title="Nodemailer SMTP" data-desc="Upgraded from SendGrid to Nodemailer SMTP for direct transactional order notifications and failure alerts.">
+              <rect x="878" y="542" width="234" height="78" rx="10" fill="#ffffff" stroke="#eab308" stroke-width="1.8" filter="url(#card-shadow)"/>
+              <text x="995" y="572" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="14" font-weight="700" fill="#141414">Nodemailer SMTP</text>
+              <text x="995" y="592" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#64748b">SendGrid → SMTP upgrade</text>
+            </g>
+          `
+        },
+
+        stoga: {
+          slug: 'stoga-fitness-os2',
+          pageTitle: 'Stoga Fitness — Technical Diagram',
+          infoTitle: 'Stoga Fitness Online Store 2.0 Architecture',
+          infoDesc: 'Maps how Figma UI specifications and Shopify Admin metafields and metaobjects flow into Online Store 2.0 JSON templates, modular Liquid/JS components, Core Web Vitals optimizations, cross-device QA, and the live D2C storefront.',
+          width: 1120,
+          height: 620,
+          svg: `
+            ${DEFS}
+            <rect x="40" y="130" width="265" height="390" rx="14" fill="#fefce8" fill-opacity="0.92" stroke="#fde047" stroke-width="1.5"/>
+            <text x="58" y="158" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#854d0e">DESIGN &amp; STORE SCHEMA</text>
+
+            <rect x="375" y="75" width="350" height="470" rx="14" fill="#eff6ff" fill-opacity="0.92" stroke="#93c5fd" stroke-width="1.5"/>
+            <text x="395" y="103" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#1e40af">ONLINE STORE 2.0 THEME ARCHITECTURE</text>
+
+            <rect x="795" y="130" width="285" height="390" rx="14" fill="#ecfdf5" fill-opacity="0.92" stroke="#6ee7b7" stroke-width="1.5"/>
+            <text x="815" y="158" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#065f46">PERFORMANCE &amp; LAUNCH DELIVERY</text>
+
+            <circle cx="937" cy="60" r="28" fill="#e0e7ff" stroke="#6366f1" stroke-width="1.8" filter="url(#card-shadow)"/>
+            <text x="937" y="64" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#1e1b4b">Shopper</text>
+
+            <path d="M 937 88 L 937 185" stroke="#64748b" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+            <rect x="867" y="103" width="140" height="17" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+            <text x="937" y="115" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#475569">mobile &amp; desktop view</text>
+
+            <path d="M 284 225 L 404 176" stroke="#64748b" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+            <rect x="292" y="178" width="106" height="16" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+            <text x="345" y="189" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#475569">UI layout specs</text>
+
+            <path d="M 284 395 L 404 316" stroke="#64748b" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+            <rect x="288" y="346" width="114" height="16" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+            <text x="345" y="357" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#475569">dynamic bindings</text>
+
+            <path d="M 550 214 L 550 264" stroke="#2563eb" stroke-width="1.6" fill="none" marker-end="url(#arrow-accent)"/>
+            <path d="M 550 344 L 550 398" stroke="#2563eb" stroke-width="1.6" fill="none" marker-end="url(#arrow-accent)"/>
+            <text x="612" y="376" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#1e40af">asset tuning</text>
+
+            <path d="M 698 304 L 818 228" stroke="#64748b" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+            <rect x="706" y="250" width="106" height="16" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+            <text x="759" y="261" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#475569">launch apps</text>
+
+            <path d="M 698 442 L 818 398" stroke="#64748b" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+            <rect x="706" y="405" width="106" height="16" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+            <text x="759" y="416" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#475569">cross-device QA</text>
+
+            <g class="node-card" data-title="Figma Design System" data-desc="Design-team UI layouts, typography hierarchy, and responsive component breakpoints translated directly into Shopify sections.">
+              <rect x="62" y="186" width="222" height="78" rx="10" fill="#ffffff" stroke="#eab308" stroke-width="1.8" filter="url(#card-shadow)"/>
+              <text x="173" y="216" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="14" font-weight="700" fill="#141414">Figma UI System</text>
+              <text x="173" y="236" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#64748b">Design Specs &amp; Responsive UI</text>
+            </g>
+
+            <g class="node-card" data-title="Shopify Admin, Metafields &amp; Metaobjects" data-desc="Structured product collections, navigation menus, store settings, and custom metafield and metaobject schemas feeding theme templates.">
+              <rect x="62" y="356" width="222" height="82" rx="10" fill="#ffffff" stroke="#eab308" stroke-width="1.8" filter="url(#card-shadow)"/>
+              <text x="173" y="388" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="13.5" font-weight="700" fill="#141414">Metafields &amp; Metaobjects</text>
+              <text x="173" y="408" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#64748b">Admin · Collections · Schemas</text>
+            </g>
+
+            <g class="node-card" data-title="Online Store 2.0 JSON Templates" data-desc="Modular JSON templates enabling merchant-editable sections and nested blocks across product, collection, and landing pages.">
+              <rect x="404" y="136" width="292" height="78" rx="10" fill="#ffffff" stroke="#3b82f6" stroke-width="1.8" filter="url(#card-shadow)"/>
+              <text x="550" y="166" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="14" font-weight="700" fill="#141414">JSON Templates &amp; Sections</text>
+              <text x="550" y="186" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#1d4ed8">Online Store 2.0 Architecture</text>
+            </g>
+
+            <g class="node-card" data-title="Liquid &amp; JavaScript" data-desc="Clean server-rendered Liquid markup paired with lightweight JavaScript interactions and launch-ready Shopify app integrations.">
+              <rect x="404" y="266" width="292" height="78" rx="10" fill="#ffffff" stroke="#3b82f6" stroke-width="1.8" filter="url(#card-shadow)"/>
+              <text x="550" y="296" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="14" font-weight="700" fill="#141414">Liquid &amp; Modular JS</text>
+              <text x="550" y="316" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#64748b">Metafields &amp; Metaobjects</text>
+            </g>
+
+            <g class="node-card" data-title="Speed &amp; Asset Optimization Layer" data-desc="Implemented lazy loading, image optimization, and removal of unused app scripts to eliminate render-blocking weight.">
+              <rect x="404" y="400" width="292" height="82" rx="10" fill="#ffffff" stroke="#fb923c" stroke-width="1.8" filter="url(#card-shadow)"/>
+              <text x="550" y="432" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="14" font-weight="700" fill="#141414">Speed Optimization Layer</text>
+              <text x="550" y="452" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#9a3412">Lazy Loading · Script Cleanup</text>
+            </g>
+
+            <g class="node-card" data-title="D2C Production Storefront" data-desc="Live launch-ready fitness storefront configured with navigation, collections, and verified Shopify apps.">
+              <rect x="818" y="186" width="238" height="82" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="1.8" filter="url(#card-shadow)"/>
+              <text x="937" y="218" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="14" font-weight="700" fill="#141414">D2C Storefront UI</text>
+              <text x="937" y="238" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#065f46">Launch Apps &amp; Navigation</text>
+            </g>
+
+            <g class="node-card" data-title="Core Web Vitals &amp; Cross-Device QA" data-desc="Resolved responsive layout issues, functional edge cases, and load-time bottlenecks across desktop and mobile before release.">
+              <rect x="818" y="356" width="238" height="84" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="1.8" filter="url(#card-shadow)"/>
+              <text x="937" y="388" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="14" font-weight="700" fill="#141414">Core Web Vitals &amp; QA</text>
+              <text x="937" y="408" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#065f46">Responsive &amp; Load Speed</text>
+            </g>
+          `
+        },
+
+        'le-tien': {
+          slug: 'le-tien-guided-questionnaire',
+          pageTitle: 'Le-Tien — Technical Diagram',
+          infoTitle: 'Le-Tien Guided Questionnaire Flow',
+          infoDesc: 'Client-side architecture built on Shopify using semantic HTML5, responsive CSS3, and modular JavaScript to guide shoppers through multi-step jewellery preferences and produce structured enquiries.',
+          width: 1120,
+          height: 540,
+          svg: `
+            ${DEFS}
+            <rect x="40" y="135" width="250" height="270" rx="14" fill="#fff4ed" fill-opacity="0.92" stroke="#fdba74" stroke-width="1.5"/>
+            <text x="58" y="163" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#9a3412">STOREFRONT ENTRY</text>
+
+            <rect x="360" y="85" width="380" height="370" rx="14" fill="#fefce8" fill-opacity="0.92" stroke="#fde047" stroke-width="1.5"/>
+            <text x="380" y="113" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#854d0e">MULTI-STEP QUESTIONNAIRE ENGINE</text>
+
+            <rect x="810" y="135" width="270" height="270" rx="14" fill="#ecfdf5" fill-opacity="0.92" stroke="#6ee7b7" stroke-width="1.5"/>
+            <text x="830" y="163" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#065f46">ENQUIRY INTEGRATION</text>
+
+            <circle cx="165" cy="60" r="28" fill="#e0e7ff" stroke="#6366f1" stroke-width="1.8" filter="url(#card-shadow)"/>
+            <text x="165" y="64" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#1e1b4b">Shopper</text>
+
+            <path d="M 165 88 L 165 206" stroke="#64748b" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+            <rect x="97" y="102" width="136" height="17" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+            <text x="165" y="114" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#475569">starts custom guide</text>
+
+            <path d="M 272 252 L 392 192" stroke="#64748b" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+            <rect x="284" y="200" width="96" height="16" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+            <text x="332" y="211" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#475569">step inputs</text>
+
+            <path d="M 550 232 L 550 308" stroke="#64748b" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+            <text x="615" y="274" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#854d0e">validated state</text>
+
+            <path d="M 708 354 L 830 272" stroke="#64748b" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+            <rect x="716" y="294" width="110" height="16" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+            <text x="771" y="305" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#475569">mapped payload</text>
+
+            <g class="node-card" data-title="Shopify Storefront Entry (HTML5 + CSS3)" data-desc="Embeds the responsive questionnaire directly inside the Shopify storefront using semantic HTML5 structure and adaptive CSS3 layouts.">
+              <rect x="58" y="208" width="214" height="88" rx="10" fill="#ffffff" stroke="#fb923c" stroke-width="1.8" filter="url(#card-shadow)"/>
+              <text x="165" y="242" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="14" font-weight="700" fill="#141414">Shopify Storefront</text>
+              <text x="165" y="262" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#64748b">Semantic HTML5 &amp; CSS3</text>
+            </g>
+
+            <g class="node-card" data-title="Multi-Step Flow Controller (JavaScript)" data-desc="Modular JavaScript state engine managing step transitions, back/next navigation, and dynamic preference capture for style and materials.">
+              <rect x="392" y="146" width="316" height="86" rx="10" fill="#ffffff" stroke="#eab308" stroke-width="1.8" filter="url(#card-shadow)"/>
+              <text x="550" y="180" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="14" font-weight="700" fill="#141414">Multi-Step State Engine</text>
+              <text x="550" y="200" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#854d0e">Style &amp; Material Preferences</text>
+            </g>
+
+            <g class="node-card" data-title="Validation &amp; Payload Serializer" data-desc="Validates customer selections across steps and transforms them into a structured, human-readable enquiry payload.">
+              <rect x="392" y="310" width="316" height="86" rx="10" fill="#ffffff" stroke="#eab308" stroke-width="1.8" filter="url(#card-shadow)"/>
+              <text x="550" y="344" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="14" font-weight="700" fill="#141414">Validation &amp; Serializer</text>
+              <text x="550" y="364" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#64748b">Modular JavaScript</text>
+            </g>
+
+            <g class="node-card" data-title="Tailored Storefront Enquiry" data-desc="Delivers the serialized preference summary cleanly into the Shopify storefront enquiry workflow for custom jewellery consultation.">
+              <rect x="832" y="208" width="226" height="88" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="1.8" filter="url(#card-shadow)"/>
+              <text x="945" y="242" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="14" font-weight="700" fill="#141414">Structured Enquiry</text>
+              <text x="945" y="262" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#065f46">Storefront Submission</text>
+            </g>
+          `
+        },
+
+        'task-manager': {
+          slug: 'task-manager-rest-api',
+          pageTitle: 'Task Manager API — Technical Diagram',
+          infoTitle: 'Task Manager REST API Architecture',
+          infoDesc: 'Node.js and Express.js backend architecture providing REST endpoints for user accounts and task CRUD workflows, secured with bcrypt password hashing and persisted in MongoDB via Mongoose schemas.',
+          width: 1120,
+          height: 580,
+          svg: `
+            ${DEFS}
+            <rect x="40" y="145" width="245" height="280" rx="14" fill="#fefce8" fill-opacity="0.92" stroke="#fde047" stroke-width="1.5"/>
+            <text x="58" y="173" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#854d0e">HTTP / REST CLIENTS</text>
+
+            <rect x="355" y="75" width="390" height="430" rx="14" fill="#eff6ff" fill-opacity="0.92" stroke="#93c5fd" stroke-width="1.5"/>
+            <text x="375" y="103" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#1e40af">NODE.JS + EXPRESS.JS API LAYER</text>
+
+            <rect x="815" y="145" width="265" height="280" rx="14" fill="#ecfdf5" fill-opacity="0.92" stroke="#6ee7b7" stroke-width="1.5"/>
+            <text x="835" y="173" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#065f46">MONGODB PERSISTENCE</text>
+
+            <circle cx="162" cy="60" r="28" fill="#e0e7ff" stroke="#6366f1" stroke-width="1.8" filter="url(#card-shadow)"/>
+            <text x="162" y="64" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#1e1b4b">Client</text>
+
+            <path d="M 162 88 L 162 225" stroke="#64748b" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+            <rect x="97" y="104" width="130" height="17" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+            <text x="162" y="116" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#475569">HTTP / JSON requests</text>
+
+            <path d="M 264 268 L 392 178" stroke="#64748b" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+            <rect x="275" y="205" width="104" height="16" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+            <text x="327" y="216" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#475569">REST endpoints</text>
+
+            <path d="M 550 218 L 550 264" stroke="#2563eb" stroke-width="1.6" fill="none" marker-end="url(#arrow-accent)"/>
+            <path d="M 550 344 L 550 392" stroke="#2563eb" stroke-width="1.6" fill="none" marker-end="url(#arrow-accent)"/>
+
+            <path d="M 708 304 L 836 248" stroke="#64748b" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+            <rect x="720" y="256" width="104" height="16" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+            <text x="772" y="267" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#475569">Mongoose ODM</text>
+
+            <path d="M 708 426 L 836 336" stroke="#64748b" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+            <rect x="720" y="370" width="104" height="16" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+            <text x="772" y="381" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#475569">verified writes</text>
+
+            <g class="node-card" data-title="HTTP / JSON API Consumers" data-desc="Sends REST requests for user signup, authentication, and task create/read/update/delete operations.">
+              <rect x="60" y="228" width="204" height="86" rx="10" fill="#ffffff" stroke="#eab308" stroke-width="1.8" filter="url(#card-shadow)"/>
+              <text x="162" y="260" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="14" font-weight="700" fill="#141414">JSON API Requests</text>
+              <text x="162" y="280" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#64748b">Auth &amp; Task CRUD</text>
+            </g>
+
+            <g class="node-card" data-title="Express.js Router &amp; Validation" data-desc="Routes user and task endpoints, validates incoming JSON bodies, and returns consistent HTTP status codes and error structures.">
+              <rect x="392" y="138" width="316" height="80" rx="10" fill="#ffffff" stroke="#3b82f6" stroke-width="1.8" filter="url(#card-shadow)"/>
+              <text x="550" y="168" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="14" font-weight="700" fill="#141414">Express Router &amp; Validation</text>
+              <text x="550" y="188" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#1d4ed8">Request Checks &amp; Error Handling</text>
+            </g>
+
+            <g class="node-card" data-title="Task CRUD &amp; Account Controllers" data-desc="Handles domain logic for creating, listing, updating, and deleting user tasks with schema validation.">
+              <rect x="392" y="266" width="316" height="78" rx="10" fill="#ffffff" stroke="#3b82f6" stroke-width="1.8" filter="url(#card-shadow)"/>
+              <text x="550" y="296" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="14" font-weight="700" fill="#141414">User &amp; Task Controllers</text>
+              <text x="550" y="316" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#64748b">Node.js · CRUD Workflows</text>
+            </g>
+
+            <g class="node-card" data-title="bcrypt Password Hashing" data-desc="Hashes user passwords with cryptographic salts prior to persistence and safely verifies credentials during authentication.">
+              <rect x="392" y="394" width="316" height="78" rx="10" fill="#ffffff" stroke="#fb923c" stroke-width="1.8" filter="url(#card-shadow)"/>
+              <text x="550" y="424" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="14" font-weight="700" fill="#141414">bcrypt Password Security</text>
+              <text x="550" y="444" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#9a3412">Salted Hash &amp; Verification</text>
+            </g>
+
+            <g class="node-card" data-title="MongoDB &amp; Mongoose Schemas" data-desc="Models typed User and Task documents with schema constraints and persists records in MongoDB.">
+              <rect x="838" y="228" width="218" height="114" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="1.8" filter="url(#card-shadow)"/>
+              <text x="947" y="268" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="14" font-weight="700" fill="#141414">MongoDB Database</text>
+              <text x="947" y="290" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#065f46">Mongoose ODM</text>
+              <text x="947" y="310" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#64748b">User &amp; Task Schemas</text>
+            </g>
+          `
+        }
+      };
+
+      const root = document.documentElement;
+      const params = new URLSearchParams(window.location.search);
+      const projectKey = DIAGRAMS[params.get('project')] ? params.get('project') : 'anya';
+      const activeDiagram = DIAGRAMS[projectKey];
+
+      if (params.get('embed') === '1') {
+        root.classList.add('is-embed');
+      }
+
+      document.title = `${activeDiagram.pageTitle} | Paragi Lad`;
+      const repoTitle = document.getElementById('repo-title');
+      if (repoTitle) {
+        repoTitle.innerHTML = `<span>paragi /</span> ${activeDiagram.slug}`;
+      }
+      document.getElementById('info-title').textContent = activeDiagram.infoTitle;
+      document.getElementById('info-desc').textContent = activeDiagram.infoDesc;
+
+      const svgEl = document.getElementById('diagram-svg');
+      svgEl.setAttribute('viewBox', `0 0 ${activeDiagram.width} ${activeDiagram.height}`);
+      svgEl.style.width = `${activeDiagram.width}px`;
+      svgEl.style.height = `${activeDiagram.height}px`;
+      svgEl.innerHTML = activeDiagram.svg;
+
+      const THEME_KEY = 'portfolio-theme-v4';
+      const themeBtn = document.getElementById('theme-btn');
+
+      function applyTheme(t) {
+        const resolved = t === 'dark' ? 'dark' : 'light';
+        root.setAttribute('data-theme', resolved);
+        if (themeBtn) themeBtn.textContent = resolved === 'dark' ? '☀' : '☾';
+      }
+
+      applyTheme(params.get('theme') || localStorage.getItem(THEME_KEY) || 'light');
+      if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+          const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          applyTheme(next);
+          localStorage.setItem(THEME_KEY, next);
+        });
+      }
+
+      const infoBtn = document.getElementById('info-btn');
+      const infoDrawer = document.getElementById('info-drawer');
+      if (infoBtn && infoDrawer) {
+        infoBtn.addEventListener('click', () => {
+          const open = infoDrawer.hidden;
+          infoDrawer.hidden = !open;
+          infoBtn.setAttribute('aria-expanded', String(open));
+        });
+      }
+
+      const viewport = document.getElementById('viewport');
+      const stage = document.getElementById('stage');
+      const zoomReadout = document.getElementById('zoom-fit');
+      const fullscreenBtn = document.getElementById('fullscreen-btn');
+      const SVG_W = activeDiagram.width;
+      const SVG_H = activeDiagram.height;
+      let scale = 1;
+      let tx = 0;
+      let ty = 0;
+
+      function renderTransform() {
+        stage.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
+        zoomReadout.textContent = `${Math.round(scale * 100)}%`;
+      }
+
+      function fitToViewport() {
+        const rect = viewport.getBoundingClientRect();
+        const padX = 36;
+        const padY = 86;
+        const sx = (rect.width - padX) / SVG_W;
+        const sy = (rect.height - padY) / SVG_H;
+        scale = Math.max(0.32, Math.min(1.15, Math.min(sx, sy)));
+        tx = Math.round((rect.width - SVG_W * scale) / 2);
+        ty = Math.round((rect.height - SVG_H * scale) / 2 - 12);
+        renderTransform();
+      }
+
+      function zoomAt(nextScale, cx, cy) {
+        const clamped = Math.max(0.3, Math.min(2, nextScale));
+        const ratio = clamped / scale;
+        tx = cx - (cx - tx) * ratio;
+        ty = cy - (cy - ty) * ratio;
+        scale = clamped;
+        renderTransform();
+      }
+
+      document.getElementById('zoom-in').addEventListener('click', () => {
+        const r = viewport.getBoundingClientRect();
+        zoomAt(scale + 0.12, r.width / 2, r.height / 2);
+      });
+
+      document.getElementById('zoom-out').addEventListener('click', () => {
+        const r = viewport.getBoundingClientRect();
+        zoomAt(scale - 0.12, r.width / 2, r.height / 2);
+      });
+
+      zoomReadout.addEventListener('click', fitToViewport);
+
+      fullscreenBtn.addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.().catch(() => {});
+        } else {
+          document.exitFullscreen?.().catch(() => {});
+        }
+      });
+
+      document.addEventListener('fullscreenchange', () => {
+        fullscreenBtn.textContent = document.fullscreenElement ? 'Exit Full Screen' : 'Full Screen';
+        setTimeout(fitToViewport, 60);
+      });
+
+      viewport.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const rect = viewport.getBoundingClientRect();
+        const delta = e.deltaY < 0 ? 0.08 : -0.08;
+        zoomAt(scale + delta, e.clientX - rect.left, e.clientY - rect.top);
+      }, { passive: false });
+
+      let dragging = false;
+      let startX = 0;
+      let startY = 0;
+      let moved = false;
+
+      viewport.addEventListener('pointerdown', (e) => {
+        if (
+          e.target.closest('.zoom-controls') ||
+          e.target.closest('.info-drawer') ||
+          e.target.closest('.node-detail-card') ||
+          e.target.closest('.inspector-bar')
+        ) {
+          return;
+        }
+        dragging = true;
+        moved = false;
+        startX = e.clientX - tx;
+        startY = e.clientY - ty;
+        viewport.classList.add('dragging');
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const nextTx = e.clientX - startX;
+        const nextTy = e.clientY - startY;
+        if (Math.hypot(nextTx - tx, nextTy - ty) > 3) moved = true;
+        tx = nextTx;
+        ty = nextTy;
+        renderTransform();
+      });
+
+      window.addEventListener('pointerup', () => {
+        dragging = false;
+        viewport.classList.remove('dragging');
+      });
+
+      const detailCard = document.getElementById('node-detail-card');
+      const detailClose = document.getElementById('node-detail-close');
+      const inspectorTitle = document.getElementById('inspector-title');
+      const inspectorDesc = document.getElementById('inspector-desc');
+      const nodeCards = Array.from(svgEl.querySelectorAll('.node-card'));
+
+      function clearSelection() {
+        nodeCards.forEach((c) => c.classList.remove('selected'));
+        detailCard.hidden = true;
+      }
+
+      nodeCards.forEach((card) => {
+        card.addEventListener('click', (e) => {
+          if (moved) return;
+          e.stopPropagation();
+          nodeCards.forEach((c) => c.classList.toggle('selected', c === card));
+          inspectorTitle.textContent = card.dataset.title || '';
+          inspectorDesc.textContent = card.dataset.desc || '';
+          if (infoDrawer) infoDrawer.hidden = true;
+          detailCard.hidden = false;
+        });
+      });
+
+      if (detailClose) {
+        detailClose.addEventListener('click', clearSelection);
+      }
+
+      viewport.addEventListener('click', (e) => {
+        if (!moved && !e.target.closest('.node-card') && !e.target.closest('.node-detail-card')) {
+          clearSelection();
+        }
+      });
+
+      fitToViewport();
+      window.addEventListener('resize', fitToViewport);
+    })();
+  </script>
+</body>
+</html>
